@@ -11,8 +11,8 @@ import asyncio
 
 import pytest
 
-from freefall.decide.base import Question
-from freefall.decide.structured import StructuredDecider, answers
+from raghava.decide.base import Question
+from raghava.decide.structured import StructuredDecider, answers
 
 Q = Question("done", "predicate", "Is it done?")
 

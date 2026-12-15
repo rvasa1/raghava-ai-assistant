@@ -1,4 +1,4 @@
-"""Build helper for Freefall.dmg: the bundled brain, its signature, the notary plan.
+"""Build helper for Raghava.dmg: the bundled brain, its signature, the notary plan.
 
 Called by scripts/build_dmg.sh; each step is a subcommand so it can be run
 and tested on its own:
@@ -50,7 +50,7 @@ RUNTIME_URL = (
 
 LOCK = ROOT / "scripts" / "brain-lock.txt"  # every wheel the brain installs, by SHA-256
 INDEX_URL = "https://pypi.org/simple"
-BRAIN_DIR = "Contents/Resources/brain"  # inside Freefall.app
+BRAIN_DIR = "Contents/Resources/brain"  # inside Raghava.app
 PY_REL = "python/bin/python3"  # inside BRAIN_DIR; BrainLaunch.swift uses the same path
 PY_MINOR = ".".join(RUNTIME["python"].split(".")[:2])
 
@@ -228,7 +228,7 @@ def write_lock(root: Path = ROOT) -> None:
     log(f"wrote {LOCK.relative_to(root)} ({len(pins)} packages with hashes)")
 
 
-def check_report(report: dict, pins: dict[str, str], project: str = "freefall") -> list[dict]:
+def check_report(report: dict, pins: dict[str, str], project: str = "raghava") -> list[dict]:
     """Every distribution pip installed must be an exact pin (or the brain
     itself). Returns name, version and archive hash for the manifest."""
     rows, bad = [], []
@@ -412,7 +412,7 @@ def stage(app: Path, cache: Path, root: Path = ROOT) -> Path:
     manifest = {
         "runtime": dict(RUNTIME, url=RUNTIME_URL),
         "python": PY_REL,
-        "freefall": {"version": _project_version(root), "commit": git_head(root)},
+        "raghava": {"version": _project_version(root), "commit": git_head(root)},
         "dependencies": rows,
     }
     (brain / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
@@ -453,8 +453,8 @@ def leaks(app: Path, needles: list[bytes]) -> list[str]:
 
 SMOKE_IMPORTS = (
     "sys",
-    "freefall.cli",
-    "freefall.server",
+    "raghava.cli",
+    "raghava.server",
     "websockets",
     "PIL",
     "mss",
@@ -544,7 +544,7 @@ def sign(app: Path, identity: str | None, work: Path) -> None:
             stderr=subprocess.DEVNULL,
         )
     subprocess.run(codesign_args(identity, ents) + [str(p) for p in exes], check=True, stderr=subprocess.DEVNULL)
-    app_ents = ROOT / "app/Resources/Freefall.entitlements"
+    app_ents = ROOT / "app/Resources/Raghava.entitlements"
     subprocess.run(codesign_args(identity, app_ents) + [str(app)], check=True, stderr=subprocess.DEVNULL)
     subprocess.run(["codesign", "--verify", "--strict", "--deep", str(app)], check=True)
     log(
@@ -557,14 +557,14 @@ def sign(app: Path, identity: str | None, work: Path) -> None:
 def plan(env: dict[str, str]) -> dict:
     """What build_dmg.sh can do with this environment. Never prints values.
 
-    FREEFALL_SIGN_ID              "Developer ID Application: Name (TEAMID)" in the login keychain
-    FREEFALL_NOTARY_PROFILE       a notarytool keychain profile (xcrun notarytool store-credentials NAME)
-    or FREEFALL_NOTARY_KEY, FREEFALL_NOTARY_KEY_ID, FREEFALL_NOTARY_ISSUER
+    RAGHAVA_SIGN_ID              "Developer ID Application: Name (TEAMID)" in the login keychain
+    RAGHAVA_NOTARY_PROFILE       a notarytool keychain profile (xcrun notarytool store-credentials NAME)
+    or RAGHAVA_NOTARY_KEY, RAGHAVA_NOTARY_KEY_ID, RAGHAVA_NOTARY_ISSUER
                              an App Store Connect API key file (.p8), its key id and issuer id
     """
-    identity = env.get("FREEFALL_SIGN_ID", "").strip()
-    profile = env.get("FREEFALL_NOTARY_PROFILE", "").strip()
-    key = [env.get(k, "").strip() for k in ("FREEFALL_NOTARY_KEY", "FREEFALL_NOTARY_KEY_ID", "FREEFALL_NOTARY_ISSUER")]
+    identity = env.get("RAGHAVA_SIGN_ID", "").strip()
+    profile = env.get("RAGHAVA_NOTARY_PROFILE", "").strip()
+    key = [env.get(k, "").strip() for k in ("RAGHAVA_NOTARY_KEY", "RAGHAVA_NOTARY_KEY_ID", "RAGHAVA_NOTARY_ISSUER")]
     notary: list[str] = []
     missing: list[str] = []
     if profile:
@@ -572,16 +572,16 @@ def plan(env: dict[str, str]) -> dict:
     elif all(key):
         notary = ["--key", key[0], "--key-id", key[1], "--issuer", key[2]]
     elif any(key):
-        names = ("FREEFALL_NOTARY_KEY", "FREEFALL_NOTARY_KEY_ID", "FREEFALL_NOTARY_ISSUER")
+        names = ("RAGHAVA_NOTARY_KEY", "RAGHAVA_NOTARY_KEY_ID", "RAGHAVA_NOTARY_ISSUER")
         missing = [n for n, v in zip(names, key) if not v]
     else:
-        missing = ["FREEFALL_NOTARY_PROFILE (or FREEFALL_NOTARY_KEY, FREEFALL_NOTARY_KEY_ID, FREEFALL_NOTARY_ISSUER)"]
+        missing = ["RAGHAVA_NOTARY_PROFILE (or RAGHAVA_NOTARY_KEY, RAGHAVA_NOTARY_KEY_ID, RAGHAVA_NOTARY_ISSUER)"]
     if not identity:
         return {
             "mode": "adhoc",
             "identity": "",
             "notary": [],
-            "why": "FREEFALL_SIGN_ID is not set: ad-hoc signature, notarization skipped",
+            "why": "RAGHAVA_SIGN_ID is not set: ad-hoc signature, notarization skipped",
         }
     if not notary and any(key):
         # Half a notary setup is a mistake, not a choice: stop instead of
@@ -592,7 +592,7 @@ def plan(env: dict[str, str]) -> dict:
             "notary": [],
             "why": "notary key partly set, missing "
             + ", ".join(missing)
-            + " (set all three, or FREEFALL_NOTARY_PROFILE, or none)",
+            + " (set all three, or RAGHAVA_NOTARY_PROFILE, or none)",
         }
     if not notary:
         return {

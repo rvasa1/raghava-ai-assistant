@@ -1,0 +1,8 @@
+{
+  "about": "Models that passed the Raghava benchmark (item 395). raghava models marks them 'tested with Raghava'. Add an id only after it passes the benchmark.",
+  "updated": "2026-12-15",
+  "models": {
+    "openrouter": [],
+    "vercel": []
+  }
+}

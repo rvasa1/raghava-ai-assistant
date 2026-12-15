@@ -7,12 +7,12 @@ import sys
 
 import pytest
 
-from freefall.app_notes import MAX_APPS, MAX_CHARS, MAX_LINES, AppNotes, AppNotesError, app_key
-from freefall.brain.prompt import build_context
-from freefall.cli import main
-from freefall.config import Config
-from freefall.server.session import Session
-from freefall.types import Frame
+from raghava.app_notes import MAX_APPS, MAX_CHARS, MAX_LINES, AppNotes, AppNotesError, app_key
+from raghava.brain.prompt import build_context
+from raghava.cli import main
+from raghava.config import Config
+from raghava.server.session import Session
+from raghava.types import Frame
 
 from test_brain import make
 
@@ -281,15 +281,15 @@ def test_cli_reports_a_refused_note(cli):
 
 
 def test_a_working_folder_config_cannot_turn_notes_back_on(tmp_path, monkeypatch, capsys):
-    import freefall.config as config
+    import raghava.config as config
 
     user = tmp_path / "user.toml"
     user.write_text("app_notes = false\n", encoding="utf-8")
     monkeypatch.setattr(config, "CONFIG_PATHS", [user, config.CWD_CONFIG])
     monkeypatch.chdir(tmp_path)
-    (tmp_path / "freefall.toml").write_text("max_turns = 3\napp_notes = true\n", encoding="utf-8")
+    (tmp_path / "raghava.toml").write_text("max_turns = 3\napp_notes = true\n", encoding="utf-8")
     cfg = config.load_config()
     assert cfg.max_turns == 3 and cfg.app_notes is False
     assert "ignoring app_notes" in capsys.readouterr().err
     # An explicit --config path keeps full trust.
-    assert config.load_config(tmp_path / "freefall.toml").app_notes is True
+    assert config.load_config(tmp_path / "raghava.toml").app_notes is True
