@@ -40,10 +40,9 @@ from pathlib import Path
 from typing import Callable
 from urllib.parse import urljoin, urlsplit
 
-# The GitHub repo update checks read releases from. Placeholder until this
-# project has its own repo: set it to "<your-github-user>/raghava-ai-assistant".
+# The GitHub repo update checks read releases from (this project's own repo).
 # Updates also need a signing key in update_keys.json; with none, nothing installs.
-FEED_REPO = "YOUR-GITHUB-USER/raghava-ai-assistant"
+FEED_REPO = "rvasa1/raghava-ai-assistant"
 USER_AGENT = "Erick-update-check"
 TIMEOUT = 10.0  # seconds per connect and per read
 MANIFEST_NAME = "erick-update.json"

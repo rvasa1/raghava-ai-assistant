@@ -18,9 +18,9 @@ from pathlib import Path
 NEVER = {"LICENSE", "scripts/rename_upstream.py"}
 
 SPECIFIC = [
-    ("walidboulanouar.github.io/freefall", "YOUR-GITHUB-USER.github.io/raghava-ai-assistant"),
-    ("walidboulanouar/freefall", "YOUR-GITHUB-USER/raghava-ai-assistant"),
-    ("walidboulanouar", "YOUR-GITHUB-USER"),
+    ("walidboulanouar.github.io/freefall", "rvasa1.github.io/raghava-ai-assistant"),
+    ("walidboulanouar/freefall", "rvasa1/raghava-ai-assistant"),
+    ("walidboulanouar", "rvasa1"),
 ]
 GENERIC = [("FREEFALL", "ERICK"), ("Freefall", "Erick"), ("freefall", "erick")]
 

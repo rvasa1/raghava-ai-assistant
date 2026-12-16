@@ -1,10 +1,10 @@
 #!/bin/sh
 # Install Erick, the open-source voice and screen agent, in one line:
 #
-#   curl -fsSL https://YOUR-GITHUB-USER.github.io/raghava-ai-assistant/install.sh | sh
+#   curl -fsSL https://rvasa1.github.io/raghava-ai-assistant/install.sh | sh
 #
 # macOS 14+: downloads Erick-macOS.dmg from the latest release of
-# https://github.com/YOUR-GITHUB-USER/raghava-ai-assistant, checks it against SHA256SUMS from the same release, copies
+# https://github.com/rvasa1/raghava-ai-assistant, checks it against SHA256SUMS from the same release, copies
 # Erick.app to /Applications (or ~/Applications when /Applications is not
 # writable), clears the download quarantine flag on that app only, and opens it.
 # Linux: puts the AppImage in ~/.local/bin/erick after the same check.
@@ -20,7 +20,7 @@
 #   ERICK_OS, ERICK_ARCH   override uname (tests)
 set -eu
 
-REPO='YOUR-GITHUB-USER/raghava-ai-assistant'
+REPO='rvasa1/raghava-ai-assistant'
 DMG_NAME=Erick-macOS.dmg
 APPIMAGE_NAME=Erick-linux-x86_64.AppImage
 MSI_NAME=Erick-windows-x64.msi
