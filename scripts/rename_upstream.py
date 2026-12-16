@@ -1,4 +1,4 @@
-"""Rename upstream Freefall names to Raghava in files brought in from upstream.
+"""Rename upstream Freefall names to Erick in files brought in from upstream.
 
 This project is a renamed copy of Freefall (https://github.com/walidboulanouar/freefall,
 MIT). When you bring in a file or a fix from upstream, run this on those paths so the
@@ -6,8 +6,8 @@ names match the rest of the project:
 
     python3 -I scripts/rename_upstream.py path/to/file.py another/file.swift
 
-Text replacements, in order: upstream repo links, then FREEFALL -> RAGHAVA,
-Freefall -> Raghava, freefall -> raghava. Path renames are not done here; move files
+Text replacements, in order: upstream repo links, then FREEFALL -> ERICK,
+Freefall -> Erick, freefall -> erick. Path renames are not done here; move files
 with `git mv` yourself. Never run it on LICENSE (the original notice must stay) or on
 README.md's credit line, which links to upstream on purpose.
 """
@@ -22,7 +22,7 @@ SPECIFIC = [
     ("walidboulanouar/freefall", "YOUR-GITHUB-USER/raghava-ai-assistant"),
     ("walidboulanouar", "YOUR-GITHUB-USER"),
 ]
-GENERIC = [("FREEFALL", "RAGHAVA"), ("Freefall", "Raghava"), ("freefall", "raghava")]
+GENERIC = [("FREEFALL", "ERICK"), ("Freefall", "Erick"), ("freefall", "erick")]
 
 
 def rename_text(s: str) -> str:

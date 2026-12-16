@@ -8,10 +8,10 @@ import asyncio
 
 import pytest
 
-from raghava.brain import BrainConfig
-from raghava.brain.loop import Brain
-from raghava.brain.prompt import build_context, system_prompt
-from raghava.commands import (
+from erick.brain import BrainConfig
+from erick.brain.loop import Brain
+from erick.brain.prompt import build_context, system_prompt
+from erick.commands import (
     GUIDE_VERBS,
     MUTATING,
     NORM1000,
@@ -21,15 +21,15 @@ from raghava.commands import (
     parse_all,
     parse_line,
 )
-from raghava.clock import SessionClock
-from raghava.act.executor import ExecResult
-from raghava.act.events import HeldState
-from raghava.capture.ring import FrameRing
-from raghava.providers.fake import FakeProvider
-from raghava.safety.gate import SafetyGate
-from raghava.safety.killswitch import KillSwitch
-from raghava.server.dispatch import WireSink
-from raghava.types import Frame
+from erick.clock import SessionClock
+from erick.act.executor import ExecResult
+from erick.act.events import HeldState
+from erick.capture.ring import FrameRing
+from erick.providers.fake import FakeProvider
+from erick.safety.gate import SafetyGate
+from erick.safety.killswitch import KillSwitch
+from erick.server.dispatch import WireSink
+from erick.types import Frame
 
 from test_elements import FIELD, RESULT, SEARCH, SEND, W, H, client, payload, table
 from test_server import frame, send, until
@@ -276,7 +276,7 @@ def test_where_do_i_search_points_at_the_search_field(monkeypatch):
             'say "Then press the Search button."\npoint #2\n',
         ]
     )
-    monkeypatch.setattr("raghava.server.session.get_provider", lambda *_: planner)
+    monkeypatch.setattr("erick.server.session.get_provider", lambda *_: planner)
 
     async def run():
         async with client(mode="guide", decider="fake") as (ws, s):
@@ -373,8 +373,8 @@ def test_guide_needs_the_client_to_offer_it():
 
 
 def test_scripted_planner_may_guide():
-    from raghava.server.session import Session
-    from raghava.config import Config
+    from erick.server.session import Session
+    from erick.config import Config
 
     s = Session(Config(provider="fake", decider="local"), ws=None)
     assert s.scripted_ok("guide") and s.scripted_ok("dry-run") and not s.scripted_ok("drive")

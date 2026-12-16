@@ -1,4 +1,4 @@
-from raghava.commands import Command, LineParser, Rejected, parse_all, parse_line
+from erick.commands import Command, LineParser, Rejected, parse_all, parse_line
 
 
 def cmd(line, **kw):

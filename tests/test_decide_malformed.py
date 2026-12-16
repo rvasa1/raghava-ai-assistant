@@ -11,8 +11,8 @@ import asyncio
 
 import pytest
 
-from raghava.decide.base import Question
-from raghava.decide.structured import StructuredDecider, answers
+from erick.decide.base import Question
+from erick.decide.structured import StructuredDecider, answers
 
 Q = Question("done", "predicate", "Is it done?")
 

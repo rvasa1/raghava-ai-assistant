@@ -20,11 +20,11 @@ import json
 
 import pytest
 
-from raghava.commands import parse_line
-from raghava.decide.fake import FakeDecider
-from raghava.elements import parse_table
-from raghava.providers.fake import FakeProvider
-from raghava.safety.gate import SafetyGate
+from erick.commands import parse_line
+from erick.decide.fake import FakeDecider
+from erick.elements import parse_table
+from erick.providers.fake import FakeProvider
+from erick.safety.gate import SafetyGate
 
 from test_elements import client, payload
 from test_server import send
@@ -49,9 +49,9 @@ async def replay(monkeypatch, elements, script, task="Tidy up.", focus=None, mod
     """Run `task`; the fake planner writes `script`, every risk question
     scores 0.1, and the client reports `focus` as its ax_focus. Returns the
     lines the client ran and the confirmation summaries, refusing each one."""
-    monkeypatch.setenv("RAGHAVA_FAKE_ANSWERS", json.dumps({"risk": LOW, "step_done": 1.0}))
+    monkeypatch.setenv("ERICK_FAKE_ANSWERS", json.dumps({"risk": LOW, "step_done": 1.0}))
     planner = FakeProvider(script=[script])
-    monkeypatch.setattr("raghava.server.session.get_provider", lambda *_: planner)
+    monkeypatch.setattr("erick.server.session.get_provider", lambda *_: planner)
     ran, asked = [], []
     async with client(decider="fake", mode=mode, platform=platform) as (ws, s):
         await send(ws, "ax.elements", **payload(*elements))

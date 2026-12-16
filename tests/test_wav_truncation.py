@@ -3,7 +3,7 @@ import wave
 
 import pytest
 
-from raghava.audio.sources import read_wav
+from erick.audio.sources import read_wav
 
 
 @pytest.mark.parametrize("channels", [1, 2])

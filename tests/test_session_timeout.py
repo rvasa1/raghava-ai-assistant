@@ -2,8 +2,8 @@ import asyncio
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
-from raghava.config import Config
-from raghava.server.session import Session
+from erick.config import Config
+from erick.server.session import Session
 
 
 def test_session_timeout_reports_a_stopped_task_with_a_timeout_reason():

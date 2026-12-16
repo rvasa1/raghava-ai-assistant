@@ -1,8 +1,0 @@
-[Desktop Entry]
-Type=Application
-Name=Raghava
-Comment=Open-source computer-use agent: full screen by default, Private mode for one app
-Exec=raghava
-Icon=raghava
-Terminal=true
-Categories=Utility;

@@ -3,14 +3,14 @@ import sys
 
 from PIL import Image
 
-from raghava.capture.gate import ChangeGate, downscale, encode_jpeg, fit_size
-from raghava.capture.ring import FrameRing
-from raghava.commands import parse_line
-from raghava.decide.fake import FakeDecider
-from raghava.safety.gate import SafetyGate
-from raghava.safety.killswitch import KillSwitch
-from raghava.tasks import TaskStore
-from raghava.types import Frame
+from erick.capture.gate import ChangeGate, downscale, encode_jpeg, fit_size
+from erick.capture.ring import FrameRing
+from erick.commands import parse_line
+from erick.decide.fake import FakeDecider
+from erick.safety.gate import SafetyGate
+from erick.safety.killswitch import KillSwitch
+from erick.tasks import TaskStore
+from erick.types import Frame
 
 
 def run(coro):
@@ -158,8 +158,8 @@ def test_task_store(tmp_path):
 
 
 def test_run_logs_are_owner_only(tmp_path):
-    from raghava.clock import SessionClock
-    from raghava.telemetry import Telemetry, read_run
+    from erick.clock import SessionClock
+    from erick.telemetry import Telemetry, read_run
 
     t = Telemetry(tmp_path / "runs", SessionClock())
     t.event("x", text="typed secret")

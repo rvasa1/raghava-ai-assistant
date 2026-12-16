@@ -2,7 +2,7 @@
 //! backends, any OS): session.create says platform windows, so the brain
 //! plans ctrl, never cmd (the Windows key). Dry-run: nothing is posted.
 //!
-//! Runs when RAGHAVA_PYTHON points at a Python with the brain installed
+//! Runs when ERICK_PYTHON points at a Python with the brain installed
 //! (`make test-clients` sets it); skipped otherwise.
 
 use std::io::{BufRead, BufReader};
@@ -10,10 +10,10 @@ use std::path::PathBuf;
 use std::process::{Child, Command, Stdio};
 use std::time::{Duration, Instant};
 
-use raghava_client_core::fakes;
-use raghava_client_core::protocol::BrainEvent;
-use raghava_client_core::transport::WsTransport;
-use raghava_client_core::{Client, ClientConfig};
+use erick_client_core::fakes;
+use erick_client_core::protocol::BrainEvent;
+use erick_client_core::transport::WsTransport;
+use erick_client_core::{Client, ClientConfig};
 
 struct Brain(Child);
 
@@ -26,8 +26,8 @@ impl Drop for Brain {
 }
 
 fn brain() -> Option<(Brain, String)> {
-    let Ok(python) = std::env::var("RAGHAVA_PYTHON") else {
-        eprintln!("skipped: set RAGHAVA_PYTHON to a Python with the brain installed");
+    let Ok(python) = std::env::var("ERICK_PYTHON") else {
+        eprintln!("skipped: set ERICK_PYTHON to a Python with the brain installed");
         return None;
     };
     let root = PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("..").join("..");
@@ -63,7 +63,7 @@ fn brain() -> Option<(Brain, String)> {
 fn the_brain_plans_ctrl_for_the_windows_client() {
     let Some((_b, url)) = brain() else { return };
     let (backends, h) = fakes::backends(None);
-    let cfg = ClientConfig::new(raghava_windows::CLIENT_NAME);
+    let cfg = ClientConfig::new(erick_windows::CLIENT_NAME);
     assert_eq!(cfg.platform.as_deref(), Some("windows"));
     let t = WsTransport::connect(&url, Duration::from_secs(5)).unwrap();
     let mut c = Client::new(cfg, t, backends);

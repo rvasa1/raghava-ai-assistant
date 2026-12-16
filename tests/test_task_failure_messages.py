@@ -7,9 +7,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from raghava.brain import RunResult
-from raghava.config import Config
-from raghava.server.session import Session, failure_message
+from erick.brain import RunResult
+from erick.config import Config
+from erick.server.session import Session, failure_message
 
 
 def finish(result=None, raises=None, monkeypatch=None):

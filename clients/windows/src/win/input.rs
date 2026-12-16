@@ -8,10 +8,10 @@
 
 use std::time::Duration;
 
-use raghava_client_core::backend::Input;
-use raghava_client_core::plan::{Held, PlannedEvent};
-use raghava_client_core::privacy::TargetBinding;
-use raghava_client_core::protocol::Mode;
+use erick_client_core::backend::Input;
+use erick_client_core::plan::{Held, PlannedEvent};
+use erick_client_core::privacy::TargetBinding;
+use erick_client_core::protocol::Mode;
 use windows::Win32::Foundation::{HWND, LPARAM, POINT, WPARAM};
 use windows::Win32::Graphics::Gdi::ScreenToClient;
 use windows::Win32::UI::Input::KeyboardAndMouse::{

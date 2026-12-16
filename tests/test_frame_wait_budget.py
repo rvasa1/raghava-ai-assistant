@@ -1,8 +1,8 @@
 import asyncio
 from types import SimpleNamespace
 
-from raghava.capture import ring as ring_module
-from raghava.types import Frame
+from erick.capture import ring as ring_module
+from erick.types import Frame
 
 
 def test_frame_wait_uses_the_remaining_deadline_instead_of_a_full_poll(monkeypatch):

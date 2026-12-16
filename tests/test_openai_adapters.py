@@ -5,13 +5,13 @@ from unittest.mock import AsyncMock, patch
 
 import httpx
 
-from raghava.decide.base import Question
-from raghava.decide.jev import JevDecider
-from raghava.decide.openai_decisions import OpenAIDecisions
-from raghava.decide.structured import StructuredDecider
-from raghava.providers.base import Frame, Message, ProviderError, ToolSpec
-from raghava.providers.openai_realtime import OpenAIRealtime
-from raghava.providers.openai_responses import OpenAIResponses
+from erick.decide.base import Question
+from erick.decide.jev import JevDecider
+from erick.decide.openai_decisions import OpenAIDecisions
+from erick.decide.structured import StructuredDecider
+from erick.providers.base import Frame, Message, ProviderError, ToolSpec
+from erick.providers.openai_realtime import OpenAIRealtime
+from erick.providers.openai_responses import OpenAIResponses
 
 FRAME = Frame(b"abc", 2, 1, 0)
 QUESTIONS = [
@@ -27,7 +27,7 @@ def mock_http(handler):
     # Decisions uses the pooled client from providers._http; Jev opens its own.
     with (
         patch("httpx.AsyncClient", return_value=client),
-        patch("raghava.decide.openai_decisions.client", return_value=client),
+        patch("erick.decide.openai_decisions.client", return_value=client),
     ):
         yield client
 
@@ -104,9 +104,9 @@ class AdapterTests(IsolatedAsyncioTestCase):
         self.assertEqual(result[0].probability, 0.7)
 
     def test_jev_openrouter_spec_is_opt_in(self):
-        from raghava.cli import _key_vendor
-        from raghava.config import Config
-        from raghava.decide import get_decider
+        from erick.cli import _key_vendor
+        from erick.config import Config
+        from erick.decide import get_decider
 
         d = get_decider("jev:openrouter:typesafe/jev-1.14", Config())
         self.assertTrue(d.openrouter)
@@ -179,7 +179,7 @@ class AdapterTests(IsolatedAsyncioTestCase):
             '{"type":"response.output_text.delta","delta":"OK"}',
             '{"type":"response.done","response":{"status":"completed"}}',
         ]
-        with patch("raghava.providers.openai_realtime.connect") as connect:
+        with patch("erick.providers.openai_realtime.connect") as connect:
             connect.return_value.__aenter__.return_value = ws
             stream = OpenAIRealtime(api_key="test").stream([], images=[FRAME], audio=audio())
             self.assertEqual([x async for x in stream], ["OK"])

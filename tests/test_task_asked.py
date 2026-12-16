@@ -4,9 +4,9 @@ import asyncio
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 
-from raghava.brain import RunResult
-from raghava.config import Config
-from raghava.server.session import Session
+from erick.brain import RunResult
+from erick.config import Config
+from erick.server.session import Session
 
 
 def test_asked_is_noted_not_an_error():

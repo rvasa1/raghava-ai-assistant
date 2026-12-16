@@ -5,8 +5,8 @@ from types import SimpleNamespace
 
 import pytest
 
-from raghava.audio import FakeSTT, VoicePipeline
-from raghava.decide.base import Answer
+from erick.audio import FakeSTT, VoicePipeline
+from erick.decide.base import Answer
 
 RATE = 16_000
 SPEECH = b"\x40\x1f" * 1440

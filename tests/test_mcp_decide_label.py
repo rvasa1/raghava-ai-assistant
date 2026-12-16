@@ -7,9 +7,9 @@ import asyncio
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
 
-from raghava.config import Config
-from raghava.server.session import Session
-from raghava.types import Frame
+from erick.config import Config
+from erick.server.session import Session
+from erick.types import Frame
 
 QUESTION = {"name": "q", "kind": "predicate", "instructions": "Is a dialog open?"}
 

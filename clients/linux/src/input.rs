@@ -6,11 +6,11 @@
 //! posts system input through XTest (X11) or the RemoteDesktop portal
 //! (Wayland); both use the operations below.
 
-use raghava_client_core::backend::Input;
-use raghava_client_core::lines::Button;
-use raghava_client_core::plan::PlannedEvent;
-use raghava_client_core::privacy::TargetBinding;
-use raghava_client_core::protocol::Mode;
+use erick_client_core::backend::Input;
+use erick_client_core::lines::Button;
+use erick_client_core::plan::PlannedEvent;
+use erick_client_core::privacy::TargetBinding;
+use erick_client_core::protocol::Mode;
 
 use crate::keysyms;
 

@@ -10,12 +10,12 @@ import asyncio
 
 import pytest
 
-from raghava.brain import Brain, BrainConfig, system_prompt
-from raghava.capture.ring import FrameRing
-from raghava.clock import SessionClock
-from raghava.act.executor import Executor
-from raghava.act.quartz import DryRunBackend
-from raghava.commands import (
+from erick.brain import Brain, BrainConfig, system_prompt
+from erick.capture.ring import FrameRing
+from erick.clock import SessionClock
+from erick.act.executor import Executor
+from erick.act.quartz import DryRunBackend
+from erick.commands import (
     NORM1000,
     PIXELS,
     Command,
@@ -25,13 +25,13 @@ from raghava.commands import (
     parse_all,
     parse_line,
 )
-from raghava.config import Config
-from raghava.decide.fake import FakeDecider
-from raghava.providers import get_provider
-from raghava.providers.fake import FakeProvider
-from raghava.safety.gate import SafetyGate
-from raghava.safety.killswitch import KillSwitch
-from raghava.types import Frame
+from erick.config import Config
+from erick.decide.fake import FakeDecider
+from erick.providers import get_provider
+from erick.providers.fake import FakeProvider
+from erick.safety.gate import SafetyGate
+from erick.safety.killswitch import KillSwitch
+from erick.types import Frame
 
 
 def one(text, w, h, space=NORM1000):
@@ -187,7 +187,7 @@ def test_prompt_names_the_grid_only_for_grid_models():
 
 def test_prompt_uses_menus_by_keyboard_and_its_keys_parse(monkeypatch):
     from types import SimpleNamespace
-    from raghava import platforms
+    from erick import platforms
 
     monkeypatch.setattr(platforms, "sys", SimpleNamespace(platform="darwin"))
     for space in (PIXELS, NORM1000):

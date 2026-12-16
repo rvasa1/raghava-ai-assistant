@@ -1,14 +1,14 @@
 <#
 .SYNOPSIS
-  Build the Raghava MSI for Windows x64: the client and the bundled brain.
+  Build the Erick MSI for Windows x64: the client and the bundled brain.
 
 .DESCRIPTION
-  1. cargo build --locked --release of raghava-windows.
+  1. cargo build --locked --release of erick-windows.
   2. A standalone CPython (python-build-standalone "install_only" archive for
      x86_64-pc-windows-msvc), checked against the SHA-256 you pass.
   3. The brain installed into it from this checkout with its exactly pinned
      dependencies, wheels only (pip --only-binary=:all:).
-  4. WiX Toolset 5 (pinned) builds out\Raghava-<version>-x64.msi.
+  4. WiX Toolset 5 (pinned) builds out\Erick-<version>-x64.msi.
 
   It builds a file. It does not sign, upload or publish anything.
   Not run on a real machine yet (see ..\README.md).
@@ -38,11 +38,11 @@ Write-Host "1/4 client (release)"
 # No build-machine paths in the binary: panic locations name the checkout
 # and the cargo registry (which holds the user name); map both to neutral names.
 $CargoHome = if ($env:CARGO_HOME) { $env:CARGO_HOME } else { Join-Path $HOME ".cargo" }
-$env:RUSTFLAGS = "--remap-path-prefix=$Root=raghava --remap-path-prefix=$CargoHome=cargo"
-cargo build --locked --release --manifest-path (Join-Path $Root "clients\Cargo.toml") -p raghava-windows --bin raghava-windows
+$env:RUSTFLAGS = "--remap-path-prefix=$Root=erick --remap-path-prefix=$CargoHome=cargo"
+cargo build --locked --release --manifest-path (Join-Path $Root "clients\Cargo.toml") -p erick-windows --bin erick-windows
 if ($LASTEXITCODE -ne 0) { throw "cargo build failed" }
 Remove-Item Env:RUSTFLAGS
-Copy-Item (Join-Path $Root "clients\target\release\raghava-windows.exe") (Join-Path $Stage "bin")
+Copy-Item (Join-Path $Root "clients\target\release\erick-windows.exe") (Join-Path $Stage "bin")
 
 Write-Host "2/4 standalone Python, checked"
 $Archive = Join-Path $Out "python.tar.gz"
@@ -61,7 +61,7 @@ if ($LASTEXITCODE -ne 0) { throw "pip install of the brain failed" }
 # Strip this machine's paths, as the macOS DMG build does:
 # - direct_url.json records the checkout this was installed from (file:///...);
 # - console-script launchers in Scripts\ embed the build-time python.exe path
-#   (the brain runs as `python.exe -m raghava.cli`, pip as `python -m pip`);
+#   (the brain runs as `python.exe -m erick.cli`, pip as `python -m pip`);
 # - byte-code is compiled once here with the stage folder stripped (-s) and a
 #   neutral prefix (-p), and unchecked-hash so it stays valid wherever it lands.
 #   -B and -f, as the macOS DMG build does: -I ignores PYTHONDONTWRITEBYTECODE,
@@ -73,9 +73,9 @@ if (Test-Path $Scripts) { Remove-Item -Recurse -Force $Scripts }
 Get-ChildItem -Path $PyDir -Recurse -Directory -Filter "__pycache__" | Remove-Item -Recurse -Force
 & $Python -I -B -m compileall -f -q -j 0 --invalidation-mode unchecked-hash -s $PyDir -p "brain\python" (Join-Path $PyDir "Lib")
 if ($LASTEXITCODE -ne 0) { throw "compileall failed" }
-& $Python -I -B -c "import raghava, sys; print('brain', raghava.__name__, sys.version)"
+& $Python -I -B -c "import erick, sys; print('brain', erick.__name__, sys.version)"
 if ($LASTEXITCODE -ne 0) { throw "the bundled brain does not import" }
-Copy-Item (Join-Path $Here "raghava-brain.cmd") $Stage
+Copy-Item (Join-Path $Here "erick-brain.cmd") $Stage
 Copy-Item (Join-Path $Root "LICENSE") (Join-Path $Stage "LICENSE.txt")
 
 # Nothing in the package may name the checkout or the stage folder: fail the
@@ -90,9 +90,9 @@ $Needles = @($Root, $Stage) | ForEach-Object { $_; $_.Replace('\', '/') } | Sele
 $CargoNeedles = @($CargoHome) | ForEach-Object { $_; $_.Replace('\', '/') } | Select-Object -Unique
 $SitePackages = Join-Path $PyDir "Lib\site-packages"
 $Own = @(Get-ChildItem -Path (Join-Path $Stage "bin") -Recurse -File) +
-  @(Get-ChildItem -Path $SitePackages -Directory | Where-Object { $_.Name -eq "raghava" -or $_.Name -like "raghava-*.dist-info" } |
+  @(Get-ChildItem -Path $SitePackages -Directory | Where-Object { $_.Name -eq "erick" -or $_.Name -like "erick-*.dist-info" } |
     Get-ChildItem -Recurse -File) +
-  @(Get-Item (Join-Path $Stage "raghava-brain.cmd"))
+  @(Get-Item (Join-Path $Stage "erick-brain.cmd"))
 if ($Own.Count -lt 3) { throw "the files to check for the cargo home were not found" }
 $Hits = @(Get-ChildItem -Path $Stage -Recurse -File | Select-String -SimpleMatch -Pattern $Needles -List) +
   @($Own | Select-String -SimpleMatch -Pattern $CargoNeedles -List)
@@ -107,8 +107,8 @@ if (-not (Test-Path (Join-Path $Tools "wix.exe"))) {
   dotnet tool install --tool-path $Tools wix --version $WixVersion
   if ($LASTEXITCODE -ne 0) { throw "cannot install WiX $WixVersion" }
 }
-$Msi = Join-Path $Out "Raghava-$Version-x64.msi"
-& (Join-Path $Tools "wix.exe") build (Join-Path $Here "Raghava.wxs") -arch x64 -d "Version=$Version" -d "StageDir=$Stage" -o $Msi
+$Msi = Join-Path $Out "Erick-$Version-x64.msi"
+& (Join-Path $Tools "wix.exe") build (Join-Path $Here "Erick.wxs") -arch x64 -d "Version=$Version" -d "StageDir=$Stage" -o $Msi
 if ($LASTEXITCODE -ne 0) { throw "wix build failed" }
 
 $Hash = (Get-FileHash -Algorithm SHA256 $Msi).Hash

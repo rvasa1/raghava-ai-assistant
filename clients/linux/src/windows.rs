@@ -5,7 +5,7 @@
 
 use std::collections::HashMap;
 
-use raghava_client_core::privacy::{ProcessProbe, TargetBinding, WindowInfo};
+use erick_client_core::privacy::{ProcessProbe, TargetBinding, WindowInfo};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct X11Window {
@@ -287,10 +287,10 @@ mod tests {
 
     #[test]
     fn no_frame_is_sent_after_a_resize_right_after_tracking() {
-        use raghava_client_core::fakes::{self, FakeCapture};
-        use raghava_client_core::privacy::CaptureScope;
-        use raghava_client_core::transport::{Transport, mem_pair};
-        use raghava_client_core::{Client, ClientConfig};
+        use erick_client_core::fakes::{self, FakeCapture};
+        use erick_client_core::privacy::CaptureScope;
+        use erick_client_core::transport::{Transport, mem_pair};
+        use erick_client_core::{Client, ClientConfig};
         use std::time::Duration;
 
         let target = TargetBinding {
@@ -312,9 +312,9 @@ mod tests {
         let grabs = capture.grabs.clone();
         backends.capture = Box::new(capture);
         let (client_end, mut brain) = mem_pair();
-        let created = r#"{"type":"session.created","id":"e","session":"s_1","ts":1.0,"data":{"session":"s_1","brain":"raghava/0.2"}}"#;
+        let created = r#"{"type":"session.created","id":"e","session":"s_1","ts":1.0,"data":{"session":"s_1","brain":"erick/0.2"}}"#;
         brain.send_text(created.into()).unwrap();
-        let mut cfg = ClientConfig::new("raghava-linux");
+        let mut cfg = ClientConfig::new("erick-linux");
         cfg.scope = CaptureScope::Private {
             display: 1,
             binding: target,

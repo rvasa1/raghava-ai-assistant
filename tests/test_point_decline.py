@@ -10,10 +10,10 @@ import asyncio
 
 import pytest
 
-from raghava.act.executor import ExecResult
-from raghava.config import Config
-from raghava.decide import get_decider
-from raghava.point.dexter import PointResult
+from erick.act.executor import ExecResult
+from erick.config import Config
+from erick.decide import get_decider
+from erick.point.dexter import PointResult
 
 from test_brain import make
 

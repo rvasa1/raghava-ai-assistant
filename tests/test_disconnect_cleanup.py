@@ -5,8 +5,8 @@ from unittest.mock import AsyncMock, Mock
 import pytest
 from websockets.exceptions import ConnectionClosedOK
 
-from raghava.config import Config
-from raghava.server.session import Session
+from erick.config import Config
+from erick.server.session import Session
 
 
 def test_closing_a_disconnected_session_releases_resources_without_sending():

@@ -2,9 +2,9 @@ import json
 
 import pytest
 
-from raghava.cli import main
-from raghava.clock import ActionTiming
-from raghava.telemetry import read_run
+from erick.cli import main
+from erick.clock import ActionTiming
+from erick.telemetry import read_run
 
 
 def log_lines(*events: dict) -> str:

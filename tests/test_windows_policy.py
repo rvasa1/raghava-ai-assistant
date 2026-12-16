@@ -5,14 +5,14 @@ from types import SimpleNamespace
 
 import pytest
 
-from raghava import platforms
-from raghava.act import keys, windows
-from raghava.act.events import HeldState, plan_events
-from raghava.brain import prompt
-from raghava.capture import backends
-from raghava.commands import parse_line
-from raghava.decide.fake import FakeDecider
-from raghava.safety import gate
+from erick import platforms
+from erick.act import keys, windows
+from erick.act.events import HeldState, plan_events
+from erick.brain import prompt
+from erick.capture import backends
+from erick.commands import parse_line
+from erick.decide.fake import FakeDecider
+from erick.safety import gate
 
 
 @pytest.fixture(autouse=True)
@@ -94,10 +94,10 @@ def test_cli_dry_run_on_secondary_monitor(monkeypatch, tmp_path, capsys):
     from contextlib import nullcontext
 
     import mss
-    from raghava import cli
-    from raghava.act import backend
-    from raghava.capture import displays
-    from raghava.types import DisplayGeometry
+    from erick import cli
+    from erick.act import backend
+    from erick.capture import displays
+    from erick.types import DisplayGeometry
 
     display = DisplayGeometry(2, -1280, -80, 1280, 720, 1, False)
     regions = []
@@ -129,7 +129,7 @@ def test_cli_dry_run_on_secondary_monitor(monkeypatch, tmp_path, capsys):
 
 
 def test_windows_cannot_disable_live_hooks(monkeypatch, capsys):
-    from raghava import cli
+    from erick import cli
 
     monkeypatch.setattr(cli, "sys", SimpleNamespace(platform="win32"))
     monkeypatch.setattr(cli, "_run_async", lambda *_: pytest.fail("unexpected live input"))

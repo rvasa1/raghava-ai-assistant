@@ -11,9 +11,9 @@
 use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
-use raghava_client_core::backend::{Capture, Frame};
-use raghava_client_core::privacy::{CapturePlan, TargetBinding, WindowInfo};
-use raghava_client_core::protocol::DisplayInfo;
+use erick_client_core::backend::{Capture, Frame};
+use erick_client_core::privacy::{CapturePlan, TargetBinding, WindowInfo};
+use erick_client_core::protocol::DisplayInfo;
 use windows::Graphics::Capture::{Direct3D11CaptureFramePool, GraphicsCaptureItem, GraphicsCaptureSession};
 use windows::Graphics::DirectX::Direct3D11::IDirect3DDevice;
 use windows::Graphics::DirectX::DirectXPixelFormat;

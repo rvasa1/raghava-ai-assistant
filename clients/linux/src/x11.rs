@@ -11,10 +11,10 @@ use std::collections::{HashMap, HashSet};
 use std::sync::mpsc::Sender;
 use std::time::Instant;
 
-use raghava_client_core::backend::{Capture, Frame, Input};
-use raghava_client_core::plan::PlannedEvent;
-use raghava_client_core::privacy::{CapturePlan, ProcessProbe, TargetBinding, WindowInfo};
-use raghava_client_core::protocol::{DisplayInfo, Mode};
+use erick_client_core::backend::{Capture, Frame, Input};
+use erick_client_core::plan::PlannedEvent;
+use erick_client_core::privacy::{CapturePlan, ProcessProbe, TargetBinding, WindowInfo};
+use erick_client_core::protocol::{DisplayInfo, Mode};
 use x11rb::connection::{Connection, RequestConnection};
 use x11rb::protocol::Event;
 use x11rb::protocol::composite::{self, ConnectionExt as _};
@@ -764,7 +764,7 @@ pub fn start_monitor(tx: Sender<monitor::Signal>) -> Result<(), String> {
         .check()
         .map_err(e)?;
     std::thread::Builder::new()
-        .name("raghava-xi2-monitor".into())
+        .name("erick-xi2-monitor".into())
         .spawn(move || {
             let start = Instant::now();
             loop {

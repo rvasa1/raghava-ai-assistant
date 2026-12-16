@@ -1,5 +1,5 @@
 // swift-tools-version: 6.0
-// Raghava macOS client. Builds with Command Line Tools only (no Xcode):
+// Erick macOS client. Builds with Command Line Tools only (no Xcode):
 //   swift build && swift test
 import Foundation
 import PackageDescription
@@ -37,22 +37,22 @@ let testSwift: [SwiftSetting] = v5 + (hasCLTTesting
 let testLink: [LinkerSetting] = hasCLTTesting ? [.unsafeFlags(["-F", cltFrameworks, "-Xlinker", "-rpath", "-Xlinker", cltFrameworks])] : []
 
 let package = Package(
-    name: "Raghava",
+    name: "Erick",
     platforms: [.macOS(.v14)],
     products: [
-        .library(name: "RaghavaCore", targets: ["RaghavaCore"]),
-        .library(name: "RaghavaClient", targets: ["RaghavaClient"]),
-        .executable(name: "RaghavaApp", targets: ["RaghavaApp"]),
-        .executable(name: "raghava-client", targets: ["raghava-client"]),
+        .library(name: "ErickCore", targets: ["ErickCore"]),
+        .library(name: "ErickClient", targets: ["ErickClient"]),
+        .executable(name: "ErickApp", targets: ["ErickApp"]),
+        .executable(name: "erick-client", targets: ["erick-client"]),
         .executable(name: "FixtureApp", targets: ["FixtureApp"]),
     ],
     targets: [
         // Pure Foundation: protocol, parser, mapping, event planning, kill switch.
-        .target(name: "RaghavaCore", swiftSettings: v5),
+        .target(name: "ErickCore", swiftSettings: v5),
         // macOS frameworks: capture, audio, executor, input tap, overlay, session.
         .target(
-            name: "RaghavaClient",
-            dependencies: ["RaghavaCore"],
+            name: "ErickClient",
+            dependencies: ["ErickCore"],
             swiftSettings: v5,
             linkerSettings: [
                 .linkedFramework("ScreenCaptureKit"),
@@ -66,17 +66,17 @@ let package = Package(
             ]
         ),
         .executableTarget(
-            name: "RaghavaApp",
-            dependencies: ["RaghavaCore", "RaghavaClient"],
+            name: "ErickApp",
+            dependencies: ["ErickCore", "ErickClient"],
             swiftSettings: v5,
             linkerSettings: [.linkedFramework("Carbon"), .linkedFramework("Security")]
         ),
-        .executableTarget(name: "raghava-client", dependencies: ["RaghavaCore", "RaghavaClient"], swiftSettings: v5),
+        .executableTarget(name: "erick-client", dependencies: ["ErickCore", "ErickClient"], swiftSettings: v5),
         .executableTarget(name: "FixtureApp", swiftSettings: v5),
-        .testTarget(name: "RaghavaAppTests", dependencies: ["RaghavaApp"], swiftSettings: testSwift, linkerSettings: testLink),
-        .testTarget(name: "RaghavaCoreTests", dependencies: ["RaghavaCore"], swiftSettings: testSwift, linkerSettings: testLink),
+        .testTarget(name: "ErickAppTests", dependencies: ["ErickApp"], swiftSettings: testSwift, linkerSettings: testLink),
+        .testTarget(name: "ErickCoreTests", dependencies: ["ErickCore"], swiftSettings: testSwift, linkerSettings: testLink),
         .testTarget(
-            name: "RaghavaClientTests", dependencies: ["RaghavaCore", "RaghavaClient"],
+            name: "ErickClientTests", dependencies: ["ErickCore", "ErickClient"],
             swiftSettings: testSwift, linkerSettings: testLink),
     ]
 )

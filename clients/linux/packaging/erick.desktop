@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Erick
+Comment=Open-source computer-use agent: full screen by default, Private mode for one app
+Exec=erick
+Icon=erick
+Terminal=true
+Categories=Utility;

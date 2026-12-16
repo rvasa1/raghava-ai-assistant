@@ -1,9 +1,9 @@
-"""~/.raghava holds the brain's control socket, so it must stay private (0700)."""
+"""~/.erick holds the brain's control socket, so it must stay private (0700)."""
 
 import pytest
 
-from raghava.server import socket_path
-from raghava.tasks import TaskStore
+from erick.server import socket_path
+from erick.tasks import TaskStore
 
 
 def mode(path):
@@ -17,26 +17,26 @@ def home(tmp_path, monkeypatch):
 
 
 def test_task_store_creates_a_private_data_dir(home):
-    TaskStore(home / ".raghava" / "tasks.sqlite").close()
-    assert mode(home / ".raghava") == 0o700
+    TaskStore(home / ".erick" / "tasks.sqlite").close()
+    assert mode(home / ".erick") == 0o700
 
 
 def test_cli_then_brain_works_on_a_fresh_home(home):
-    TaskStore(home / ".raghava" / "tasks.sqlite").close()
-    assert socket_path(8765) == home / ".raghava" / "control-8765.sock"
+    TaskStore(home / ".erick" / "tasks.sqlite").close()
+    assert socket_path(8765) == home / ".erick" / "control-8765.sock"
 
 
 def test_brain_tightens_a_dir_others_could_only_read(home):
-    (home / ".raghava").mkdir(mode=0o755)
-    (home / ".raghava").chmod(0o755)
+    (home / ".erick").mkdir(mode=0o755)
+    (home / ".erick").chmod(0o755)
     socket_path(8765)
-    assert mode(home / ".raghava") == 0o700
+    assert mode(home / ".erick") == 0o700
 
 
 @pytest.mark.parametrize("unsafe", [0o775, 0o777, 0o757])
 def test_brain_still_refuses_a_dir_others_could_write(home, unsafe):
-    (home / ".raghava").mkdir()
-    (home / ".raghava").chmod(unsafe)
+    (home / ".erick").mkdir()
+    (home / ".erick").chmod(unsafe)
     with pytest.raises(PermissionError):
         socket_path(8765)
-    assert mode(home / ".raghava") == unsafe
+    assert mode(home / ".erick") == unsafe

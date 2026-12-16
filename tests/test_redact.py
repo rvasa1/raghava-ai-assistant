@@ -10,11 +10,11 @@ import json
 import httpx
 import pytest
 
-from raghava.config import Config
-from raghava.providers import _http, get_provider
-from raghava.providers.base import Message, ProviderError
-from raghava.redact import MARK, redact
-from raghava.types import Frame
+from erick.config import Config
+from erick.providers import _http, get_provider
+from erick.providers.base import Message, ProviderError
+from erick.redact import MARK, redact
+from erick.types import Frame
 
 OR_KEY = "sk-or-v1-" + "0a" * 16  # synthetic keys, built at runtime
 ODD_KEY = "zz9plural-z-alpha-synthetic-777"  # no known shape: only caught as a configured value

@@ -1,3 +1,3 @@
 fn main() {
-    std::process::exit(raghava_windows::main());
+    std::process::exit(erick_windows::main());
 }

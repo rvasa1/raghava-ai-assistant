@@ -1,29 +1,29 @@
 #!/bin/sh
-# Install Raghava, the open-source voice and screen agent, in one line:
+# Install Erick, the open-source voice and screen agent, in one line:
 #
 #   curl -fsSL https://YOUR-GITHUB-USER.github.io/raghava-ai-assistant/install.sh | sh
 #
-# macOS 14+: downloads Raghava-macOS.dmg from the latest release of
+# macOS 14+: downloads Erick-macOS.dmg from the latest release of
 # https://github.com/YOUR-GITHUB-USER/raghava-ai-assistant, checks it against SHA256SUMS from the same release, copies
-# Raghava.app to /Applications (or ~/Applications when /Applications is not
+# Erick.app to /Applications (or ~/Applications when /Applications is not
 # writable), clears the download quarantine flag on that app only, and opens it.
-# Linux: puts the AppImage in ~/.local/bin/raghava after the same check.
+# Linux: puts the AppImage in ~/.local/bin/erick after the same check.
 # Windows: prints the MSI link.
 #
 # A checksum that is missing or does not match stops the script before
 # anything is mounted or installed. It never uses sudo.
 #
 # Optional settings (environment):
-#   RAGHAVA_INSTALL_DIR   where Raghava.app (macOS) or raghava (Linux) goes
-#   RAGHAVA_NO_OPEN=1     do not open the app when done
-#   RAGHAVA_RELEASE_URL   fetch release files from here instead (mirrors, tests)
-#   RAGHAVA_OS, RAGHAVA_ARCH   override uname (tests)
+#   ERICK_INSTALL_DIR   where Erick.app (macOS) or erick (Linux) goes
+#   ERICK_NO_OPEN=1     do not open the app when done
+#   ERICK_RELEASE_URL   fetch release files from here instead (mirrors, tests)
+#   ERICK_OS, ERICK_ARCH   override uname (tests)
 set -eu
 
 REPO='YOUR-GITHUB-USER/raghava-ai-assistant'
-DMG_NAME=Raghava-macOS.dmg
-APPIMAGE_NAME=Raghava-linux-x86_64.AppImage
-MSI_NAME=Raghava-windows-x64.msi
+DMG_NAME=Erick-macOS.dmg
+APPIMAGE_NAME=Erick-linux-x86_64.AppImage
+MSI_NAME=Erick-windows-x64.msi
 SUMS_NAME=SHA256SUMS
 
 TMP=""
@@ -45,8 +45,8 @@ cleanup() {
 }
 
 release_base() {
-  if [ -n "${RAGHAVA_RELEASE_URL:-}" ]; then
-    BASE=${RAGHAVA_RELEASE_URL%/}
+  if [ -n "${ERICK_RELEASE_URL:-}" ]; then
+    BASE=${ERICK_RELEASE_URL%/}
     return
   fi
   case "$REPO" in
@@ -86,7 +86,7 @@ verify() {
 }
 
 download_checked() {
-  TMP=$(mktemp -d "${TMPDIR:-/tmp}/raghava-install.XXXXXX")
+  TMP=$(mktemp -d "${TMPDIR:-/tmp}/erick-install.XXXXXX")
   say "Downloading $1"
   fetch "$BASE/$SUMS_NAME" "$TMP/$SUMS_NAME"
   fetch "$BASE/$1" "$TMP/$1"
@@ -96,11 +96,11 @@ download_checked() {
 install_macos() {
   ver=$(sw_vers -productVersion 2>/dev/null || echo 0)
   major=${ver%%.*}
-  [ "$major" -ge 14 ] 2>/dev/null || fail "Raghava needs macOS 14 or newer (this Mac has $ver)."
+  [ "$major" -ge 14 ] 2>/dev/null || fail "Erick needs macOS 14 or newer (this Mac has $ver)."
   command -v hdiutil >/dev/null 2>&1 || fail "hdiutil not found"
 
-  if [ -n "${RAGHAVA_INSTALL_DIR:-}" ]; then
-    DEST=$RAGHAVA_INSTALL_DIR
+  if [ -n "${ERICK_INSTALL_DIR:-}" ]; then
+    DEST=$ERICK_INSTALL_DIR
   elif [ -w /Applications ]; then
     DEST=/Applications
   else
@@ -114,50 +114,50 @@ install_macos() {
   mkdir "$MNT"
   hdiutil attach -nobrowse -readonly -noautoopen -quiet -mountpoint "$MNT" "$TMP/$DMG_NAME" \
     || fail "could not open $DMG_NAME"
-  [ -d "$MNT/Raghava.app" ] || fail "Raghava.app is not in $DMG_NAME"
+  [ -d "$MNT/Erick.app" ] || fail "Erick.app is not in $DMG_NAME"
 
   mkdir -p "$DEST" || fail "cannot create $DEST"
   [ -w "$DEST" ] || fail "cannot write to $DEST"
-  STAGE="$DEST/.Raghava.app.installing"
+  STAGE="$DEST/.Erick.app.installing"
   rm -rf "$STAGE"
-  ditto "$MNT/Raghava.app" "$STAGE" || fail "could not copy Raghava.app to $DEST"
+  ditto "$MNT/Erick.app" "$STAGE" || fail "could not copy Erick.app to $DEST"
   hdiutil detach -quiet "$MNT" >/dev/null 2>&1 || hdiutil detach -force -quiet "$MNT" >/dev/null 2>&1 || true
   MNT=""
 
-  if [ -e "$DEST/Raghava.app" ]; then
-    rm -rf "$DEST/Raghava.app" || fail "could not replace $DEST/Raghava.app"
+  if [ -e "$DEST/Erick.app" ]; then
+    rm -rf "$DEST/Erick.app" || fail "could not replace $DEST/Erick.app"
   fi
-  mv "$STAGE" "$DEST/Raghava.app" || fail "could not move Raghava.app into $DEST"
+  mv "$STAGE" "$DEST/Erick.app" || fail "could not move Erick.app into $DEST"
   STAGE=""
   # Only this app, and only after its checksum matched.
-  xattr -dr com.apple.quarantine "$DEST/Raghava.app" 2>/dev/null || true
-  say "Installed $DEST/Raghava.app"
+  xattr -dr com.apple.quarantine "$DEST/Erick.app" 2>/dev/null || true
+  say "Installed $DEST/Erick.app"
 
-  if pgrep -x Raghava >/dev/null 2>&1; then
-    say "Raghava is running: quit it from the menu bar and open it again to use this version."
+  if pgrep -x Erick >/dev/null 2>&1; then
+    say "Erick is running: quit it from the menu bar and open it again to use this version."
   fi
-  if [ "${RAGHAVA_NO_OPEN:-0}" != 1 ]; then
-    open "$DEST/Raghava.app" || say "Open it from $DEST."
+  if [ "${ERICK_NO_OPEN:-0}" != 1 ]; then
+    open "$DEST/Erick.app" || say "Open it from $DEST."
   fi
 }
 
 install_linux() {
-  arch=${RAGHAVA_ARCH:-$(uname -m)}
+  arch=${ERICK_ARCH:-$(uname -m)}
   case "$arch" in
     x86_64 | amd64) ;;
     *) fail "the Linux build is for x86_64; this machine is $arch" ;;
   esac
-  DEST=${RAGHAVA_INSTALL_DIR:-"$HOME/.local/bin"}
+  DEST=${ERICK_INSTALL_DIR:-"$HOME/.local/bin"}
 
   download_checked "$APPIMAGE_NAME"
 
   mkdir -p "$DEST" || fail "cannot create $DEST"
   chmod 755 "$TMP/$APPIMAGE_NAME"
-  mv "$TMP/$APPIMAGE_NAME" "$DEST/raghava" || fail "could not write $DEST/raghava"
-  say "Installed $DEST/raghava"
+  mv "$TMP/$APPIMAGE_NAME" "$DEST/erick" || fail "could not write $DEST/erick"
+  say "Installed $DEST/erick"
   case ":$PATH:" in
-    *":$DEST:"*) say "Run: raghava" ;;
-    *) say "Run: $DEST/raghava (or add $DEST to your PATH)" ;;
+    *":$DEST:"*) say "Run: erick" ;;
+    *) say "Run: $DEST/erick (or add $DEST to your PATH)" ;;
   esac
 }
 
@@ -166,7 +166,7 @@ main() {
   trap 'exit 130' INT TERM
   command -v curl >/dev/null 2>&1 || fail "curl not found"
   release_base
-  os=${RAGHAVA_OS:-$(uname -s)}
+  os=${ERICK_OS:-$(uname -s)}
   case "$os" in
     Darwin | darwin) install_macos ;;
     Linux | linux) install_linux ;;
@@ -175,7 +175,7 @@ main() {
       say "  $BASE/$MSI_NAME"
       say "Check it against $BASE/$SUMS_NAME"
       ;;
-    *) fail "no Raghava build for $os" ;;
+    *) fail "no Erick build for $os" ;;
   esac
 }
 

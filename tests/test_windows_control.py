@@ -13,9 +13,9 @@ from contextlib import asynccontextmanager
 
 import pytest
 
-from raghava import server
-from raghava.config import Config
-from raghava.mcp import Bridge
+from erick import server
+from erick.config import Config
+from erick.mcp import Bridge
 
 
 async def ask(port, payload):
@@ -68,7 +68,7 @@ def test_bridge_reads_the_endpoint_or_falls_back(tmp_path):
 
 @pytest.mark.skipif(sys.platform != "win32", reason="Windows-only end to end")
 def test_windows_serve_and_bridge_end_to_end(monkeypatch, tmp_path):
-    import raghava.mcp as mcp
+    import erick.mcp as mcp
 
     async def run():
         ready = asyncio.get_running_loop().create_future()

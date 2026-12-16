@@ -1,9 +1,9 @@
-//! Shared core of the Raghava Windows and Linux clients.
+//! Shared core of the Erick Windows and Linux clients.
 //!
 //! Everything here is OS-neutral and runs on any machine: the wire protocol,
 //! the session, the command grammar and event planning, the safety and
-//! privacy rules, and fake OS backends. The `raghava-windows` and
-//! `raghava-linux` crates add the real capture, accessibility and input
+//! privacy rules, and fake OS backends. The `erick-windows` and
+//! `erick-linux` crates add the real capture, accessibility and input
 //! backends behind the traits in [`backend`].
 
 pub mod backend;

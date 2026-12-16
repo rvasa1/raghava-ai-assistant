@@ -14,13 +14,13 @@
 # account can read (mode 600, in Application Support below), so a program
 # running as you can read it too. It is not a Developer ID: builds signed with
 # it run only here. Remove it with:
-#   security delete-keychain ~/Library/Keychains/raghava-signing.keychain-db
-#   rm "$HOME/Library/Application Support/Raghava/signing-keychain.pass"
+#   security delete-keychain ~/Library/Keychains/erick-signing.keychain-db
+#   rm "$HOME/Library/Application Support/Erick/signing-keychain.pass"
 set -eu
 
-NAME="Raghava Local Signing"
-KC="$HOME/Library/Keychains/raghava-signing.keychain-db"
-SUPPORT="$HOME/Library/Application Support/Raghava"
+NAME="Erick Local Signing"
+KC="$HOME/Library/Keychains/erick-signing.keychain-db"
+SUPPORT="$HOME/Library/Application Support/Erick"
 PASSFILE="$SUPPORT/signing-keychain.pass"
 
 identity() { security find-certificate -c "$NAME" -Z "$KC" 2>/dev/null | awk '/SHA-1/{print $3; exit}'; }

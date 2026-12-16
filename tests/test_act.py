@@ -1,15 +1,15 @@
 import asyncio
 
-from raghava.act.events import HeldState, plan_events, release_all
-from raghava.act.executor import Executor
-from raghava.act.interrupt import ESC_KEYCODE, UserInputMonitor
-from raghava.act.keys import KEY_CODES, MODIFIER_FLAGS, parse_combo
-from raghava.act.mapping import Mapping
-from raghava.act.quartz import DryRunBackend
-from raghava.clock import SessionClock
-from raghava.commands import parse_line
-from raghava.safety.killswitch import KillSwitch
-from raghava.types import DisplayGeometry, Frame
+from erick.act.events import HeldState, plan_events, release_all
+from erick.act.executor import Executor
+from erick.act.interrupt import ESC_KEYCODE, UserInputMonitor
+from erick.act.keys import KEY_CODES, MODIFIER_FLAGS, parse_combo
+from erick.act.mapping import Mapping
+from erick.act.quartz import DryRunBackend
+from erick.clock import SessionClock
+from erick.commands import parse_line
+from erick.safety.killswitch import KillSwitch
+from erick.types import DisplayGeometry, Frame
 
 RETINA = Mapping(shot_w=1280, shot_h=831, origin_x=0, origin_y=0, width_pt=1512, height_pt=982)
 
@@ -33,7 +33,7 @@ def test_failed_chord_releases_only_posted_keys():
 
 def test_layout_key_up_uses_original_code():
     from types import SimpleNamespace
-    from raghava.act.quartz import QuartzBackend
+    from erick.act.quartz import QuartzBackend
 
     backend = QuartzBackend.__new__(QuartzBackend)
     backend.source = None
@@ -51,7 +51,7 @@ def test_layout_key_up_uses_original_code():
 
 
 def test_parse_combo_plus_and_safety():
-    from raghava.safety.gate import SafetyGate
+    from erick.safety.gate import SafetyGate
 
     assert parse_combo("+") is None
     assert parse_combo("plus") == ["+"]
@@ -68,7 +68,7 @@ def test_layout_shifted_and_option_punctuation():
 
     import pytest
 
-    from raghava.act.quartz import QuartzBackend
+    from erick.act.quartz import QuartzBackend
 
     shift = MODIFIER_FLAGS["shift"]
     option = MODIFIER_FLAGS["option"]

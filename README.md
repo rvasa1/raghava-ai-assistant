@@ -1,10 +1,17 @@
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/erick-logo-dark.png">
+    <img src="assets/erick-logo-light.png" alt="Erick, Raghava's AI Assistant" width="460">
+  </picture>
+</p>
+
 # Raghava's AI Assistant
 
-Raghava is a personal voice and screen assistant for macOS. You talk, it sees your screen and clicks, types and opens apps for you. It works with any model: OpenAI, Anthropic, Google Gemini, OpenRouter, your ChatGPT plan through the Codex CLI, or a model running on your own Mac.
+Erick is a personal voice and screen assistant for macOS. You talk, it sees your screen and clicks, types and opens apps for you. It works with any model: OpenAI, Anthropic, Google Gemini, OpenRouter, your ChatGPT plan through the Codex CLI, or a model running on your own Mac.
 
-> Based on [Freefall](https://github.com/walidboulanouar/freefall) by Walid Boulanouar and contributors (MIT license). Renamed and maintained as Raghava's AI Assistant. In code, files and commands the short name is `raghava`.
+> Based on [Freefall](https://github.com/walidboulanouar/freefall) by Walid Boulanouar and contributors (MIT license). Renamed and maintained as Raghava's AI Assistant. In code, files and commands the short name is `erick`.
 
-Raghava streams your screen and your voice, starts acting while you are still talking, and hands quick judgments to a fast decision model so the big model only plans.
+Erick streams your screen and your voice, starts acting while you are still talking, and hands quick judgments to a fast decision model so the big model only plans.
 
 ## Install (from source)
 
@@ -12,15 +19,15 @@ macOS 14 or later. Needs the Command Line Tools (`xcode-select --install`, no Xc
 
 ```bash
 cd raghava-ai-assistant
-make app                      # Python brain in .venv + Raghava.app, one command
-open app/build/Raghava.app
+make app                      # Python brain in .venv + Erick.app, one command
+open app/build/Erick.app
 ```
 
 The app is ad-hoc signed on your Mac. `make app-stable` signs it with a local identity instead, so macOS keeps its permissions when you rebuild.
 
-The app starts its own brain. Onboarding asks for three permissions, lets you pick a model and paste its key (saved in your login Keychain), tells you plainly what it will send and to whom (see [What leaves your computer](#what-leaves-your-computer)), then runs a **dry run**: Raghava plans steps on your real screen and shows where it would act, and clicks nothing. No key yet? Pick **Demo**, a scripted model that needs no key and no network.
+The app starts its own brain. Onboarding asks for three permissions, lets you pick a model and paste its key (saved in your login Keychain), tells you plainly what it will send and to whom (see [What leaves your computer](#what-leaves-your-computer)), then runs a **dry run**: Erick plans steps on your real screen and shows where it would act, and clicks nothing. No key yet? Pick **Demo**, a scripted model that needs no key and no network.
 
-To try the same demo from the command line, run `raghava run --provider fake:demo --decider local --text hi`. If the demo's usual click falls outside the screenshot, it uses the center instead.
+To try the same demo from the command line, run `erick run --provider fake:demo --decider local --text hi`. If the demo's usual click falls outside the screenshot, it uses the center instead.
 
 Terminal only, no app:
 
@@ -32,7 +39,7 @@ make doctor                   # what is missing, and how to fix it, in plain wor
 ## How it works
 
 <p align="center">
-  <img src="assets/raghava-feature-how-it-works.png" alt="How Raghava works: the screen stream and voice feed a planner model that writes one command per line, a fast decision model answers quick questions, each line passes a safety gate and goes to the executor on your Mac, and fresh frames flow back. Esc twice stops everything; touching the mouse or keyboard pauses it.">
+  <img src="assets/erick-feature-how-it-works.png" alt="How Erick works: the screen stream and voice feed a planner model that writes one command per line, a fast decision model answers quick questions, each line passes a safety gate and goes to the executor on your Mac, and fresh frames flow back. Esc twice stops everything; touching the mouse or keyboard pauses it.">
 </p>
 
 ```mermaid
@@ -50,14 +57,6 @@ flowchart LR
 
 ## Features
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/raghava-readme-hero-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/raghava-readme-hero-light.png">
-    <img src="assets/raghava-readme-hero-light.png" alt="Talk, it clicks. A spoken request, &quot;Find Jev in Directory&quot;, and the Raghava cursor moving to the search field of a contacts app on a Mac.">
-  </picture>
-</p>
-
 - **Native macOS app.** A menu-bar app with push to talk (hold the talk shortcut, ⌃Space by default), an on-screen companion that shows where it is about to act, and four input modes: Dry-run, Background (works inside another app while your pointer stays put), Drive, and Guide (explains, points and draws, never acts). See [The macOS app](#the-macos-app).
 - **Spoken replies, off by default.** Answers are written on screen. Turn on Speak replies (Settings > Voice) and every reply is spoken as it arrives, on your Mac with no key and no network. An OpenAI voice is optional. The talk shortcut (⌃Space by default) or Esc stops it at once.
 - **Any model.** One `vendor:model` string picks the planner: OpenAI, Anthropic, Gemini, OpenRouter, Ollama, LM Studio, vLLM or any OpenAI-compatible server. Or your ChatGPT plan, with no API key, through the Codex CLI you already signed in with. No vendor SDKs; every adapter is a thin HTTP client.
@@ -70,14 +69,14 @@ flowchart LR
 - **Fast decision model.** Bounded questions (is this speech for me, is the step done, is this action risky, is the plan stale) go to a typed decision backend: OpenAI Decisions, structured output from any provider, TypeSafe, or an offline heuristic.
 - **Realtime and computer-use models.** OpenAI Realtime, Gemini Live and Gemini Computer Use are supported providers.
 - **Live mode (preview).** An always-on voice and screen session: one realtime model hears you, watches the screen and acts through tools while you talk. See [Live mode](#live-mode-preview).
-- **Six clocks.** Every action logs observation, transport, inference, dispatch, app response and feedback time to local JSONL. `raghava replay` prints the table; `raghava bench` measures capture and provider latency.
-- **MCP server.** `raghava mcp` lets other agents (Claude Code, Codex, Cursor) watch the screen, start tasks and send commands through the same safety gate. See [Use it from other agents](#use-it-from-other-agents-mcp).
-- **Brain server.** `raghava serve` runs the planner, decision model, safety gate and task list behind a local WebSocket. The macOS app streams frames and audio to it.
+- **Six clocks.** Every action logs observation, transport, inference, dispatch, app response and feedback time to local JSONL. `erick replay` prints the table; `erick bench` measures capture and provider latency.
+- **MCP server.** `erick mcp` lets other agents (Claude Code, Codex, Cursor) watch the screen, start tasks and send commands through the same safety gate. See [Use it from other agents](#use-it-from-other-agents-mcp).
+- **Brain server.** `erick serve` runs the planner, decision model, safety gate and task list behind a local WebSocket. The macOS app streams frames and audio to it.
 - **Out of your way.** The app acts in Background mode by default and asks only before sending, deleting, paying or entering a password. Esc twice stops everything. The command line stays dry-run unless you pass `--live`. See [Safety](#safety).
 
 ## Command line
 
-`make app` (or `make brain-only` to skip the app) puts the `raghava` command in `.venv`. To install by hand instead:
+`make app` (or `make brain-only` to skip the app) puts the `erick` command in `.venv`. To install by hand instead:
 
 ```bash
 python3 -m venv .venv
@@ -88,36 +87,36 @@ pip install -e ".[dev]"            # add ,voice for the microphone: ".[dev,voice
 Grant Screen Recording, Accessibility and Input Monitoring to the terminal you run it from, then check your setup. `doctor` shows permissions, which API keys it can see (names only, never values), the selected model and whether its key is available (here, and in the app), and which models answer, then lists what to fix in plain words, with the exact System Settings page to open:
 
 ```bash
-raghava doctor
+erick doctor
 ```
 
 Dry run on your real screen. It prints the commands and the OS events they would cause, and injects nothing:
 
 ```bash
 export OPENROUTER_API_KEY=...       # and OPENAI_API_KEY for the decision model
-raghava run --dry-run --text "search for Jev in the browser" \
+erick run --dry-run --text "search for Jev in the browser" \
   --provider openrouter:anthropic/claude-haiku-5.5 --decider openai:gpt-6-luna
 ```
 
-When the dry run looks right, go live. Raghava asks you to confirm first. Press **Esc twice** within one second to stop everything; touching the mouse or keyboard pauses the agent.
+When the dry run looks right, go live. Erick asks you to confirm first. Press **Esc twice** within one second to stop everything; touching the mouse or keyboard pauses the agent.
 
 ```bash
-raghava run --live --text "search for Jev in the browser" \
+erick run --live --text "search for Jev in the browser" \
   --provider openrouter:anthropic/claude-haiku-5.5 --decider openai:gpt-6-luna
 ```
 
 Talk instead of typing:
 
 ```bash
-raghava run --voice --provider gemini:gemini-3.1-flash-lite           # microphone
-raghava run --voice-file hello.wav --provider gemini:gemini-3.1-flash-lite
-raghava run --voice-file hola.wav --stt whisper-local --stt-language es   # voice stays on this Mac (below)
-raghava replay runs/                                                  # timing table of the last run
+erick run --voice --provider gemini:gemini-3.1-flash-lite           # microphone
+erick run --voice-file hello.wav --provider gemini:gemini-3.1-flash-lite
+erick run --voice-file hola.wav --stt whisper-local --stt-language es   # voice stays on this Mac (below)
+erick replay runs/                                                  # timing table of the last run
 ```
 
 ### Voice that stays on your Mac
 
-`--stt whisper-local` (in the app: Settings > Voice > "Voice stays on this Mac") turns speech into text on a Whisper server on this Mac. Raghava sends the audio only to a literal loopback address (127.0.0.1 or ::1), never follows a redirect, ignores proxy settings for this call and sends no key. Live mode is refused while it is on, because Live streams the microphone to its model. The text of your request still goes to the model you picked. No model is bundled; install the server once (tested with whisper.cpp v1.9.5, commit `d1be6fde11ac6e0407606b4e42fe72d34add8037`):
+`--stt whisper-local` (in the app: Settings > Voice > "Voice stays on this Mac") turns speech into text on a Whisper server on this Mac. Erick sends the audio only to a literal loopback address (127.0.0.1 or ::1), never follows a redirect, ignores proxy settings for this call and sends no key. Live mode is refused while it is on, because Live streams the microphone to its model. The text of your request still goes to the model you picked. No model is bundled; install the server once (tested with whisper.cpp v1.9.5, commit `d1be6fde11ac6e0407606b4e42fe72d34add8037`):
 
 ```bash
 git clone --depth 1 --branch v1.9.5 https://github.com/ggml-org/whisper.cpp
@@ -128,17 +127,17 @@ curl -L --fail -o whisper.cpp/models/ggml-base.bin \
 shasum -a 256 whisper.cpp/models/ggml-base.bin   # 60ed5bc3dd14eea856493d334349b405782ddcaf0028d4b5df4088345fba2efe
 whisper.cpp/build/bin/whisper-server --host 127.0.0.1 --port 8178 \
   --inference-path /v1/audio/transcriptions -l auto -m whisper.cpp/models/ggml-base.bin
-raghava doctor --stt whisper-local --stt-language es   # does the local server answer?
+erick doctor --stt whisper-local --stt-language es   # does the local server answer?
 ```
 
-Use a multilingual model (not `.en`) for other languages, and `-l auto` (the server's own default is English). Another port: `RAGHAVA_WHISPER_LOCAL_BASE_URL=http://127.0.0.1:PORT/v1`. `--stt-language` takes an ISO 639-1 code (`es`, `fr`, `de`, `pt-BR`, `ar`, `hi`, `zh`, `ja`, `ko`, `ru` ...).
+Use a multilingual model (not `.en`) for other languages, and `-l auto` (the server's own default is English). Another port: `ERICK_WHISPER_LOCAL_BASE_URL=http://127.0.0.1:PORT/v1`. `--stt-language` takes an ISO 639-1 code (`es`, `fr`, `de`, `pt-BR`, `ar`, `hi`, `zh`, `ja`, `ko`, `ru` ...).
 
-Per-app notes are instructions the model follows in one app only. They are sent with a request only while that app is the target app or in front, never for other apps, and they never turn confirmations off. Up to 10 apps, 5 notes each; stored in `~/.raghava/app-notes.json`. Set `app_notes = false` in the config to never send them:
+Per-app notes are instructions the model follows in one app only. They are sent with a request only while that app is the target app or in front, never for other apps, and they never turn confirmations off. Up to 10 apps, 5 notes each; stored in `~/.erick/app-notes.json`. Set `app_notes = false` in the config to never send them:
 
 ```bash
-raghava notes add Mail "Sign emails with 'Best, Sam'"
-raghava notes                                                         # list them
-raghava notes remove Mail                                             # or: raghava notes clear
+erick notes add Mail "Sign emails with 'Best, Sam'"
+erick notes                                                         # list them
+erick notes remove Mail                                             # or: erick notes clear
 ```
 
 ## Live mode (preview)
@@ -146,51 +145,42 @@ raghava notes remove Mail                                             # or: ragh
 Live mode keeps one realtime multimodal model connected: it hears you continuously, sees the screen as it changes (about one frame per second while you talk, fewer when idle) and acts through tool calls while you are still speaking. It is separate from the `--live` flag, which only turns off dry-run.
 
 - **Tools.** `act` runs command lines, `find` resolves a described target from the target app's accessibility tree first and falls back to a grounding model, `check` asks the decision model whether something is done, `say` shows text in the speech bubble, and `task` hands longer multi-step work to the regular planner.
-- **Same safety.** Every action goes through the same gate as the rest of Raghava: confirmation for sends, deletes, payments and credentials, the Dry-run, Background and Drive modes, and Esc twice. Raw coordinates are only accepted near something `find` returned.
+- **Same safety.** Every action goes through the same gate as the rest of Erick: confirmation for sends, deletes, payments and credentials, the Dry-run, Background and Drive modes, and Esc twice. Raw coordinates are only accepted near something `find` returned.
 - **Privacy.** Live streams your voice and the whole screen to the Live model while it is on. In Private mode only the app you pick is captured and read: accessibility lookups read that app only and anything outside its windows is masked out of the frames. Password field values are never read in either mode.
-- **Providers.** `live_provider` in `raghava.toml`: `gemini-live:<model>` (default) or `openai-realtime:<model>`. `qwen:<model>` (Qwen Omni realtime) is experimental and untested: the CLI can use it, the app never offers it. `fake:fixture` runs offline for tests.
+- **Providers.** `live_provider` in `erick.toml`: `gemini-live:<model>` (default) or `openai-realtime:<model>`. `qwen:<model>` (Qwen Omni realtime) is experimental and untested: the CLI can use it, the app never offers it. `fake:fixture` runs offline for tests.
 
-Turn it on with **Live** in the app's popover, or headless with `app/build/raghava-client connect --target-app FixtureApp --mode background --live`. `raghava bench live` compares Live mode with the planner loop on `FixtureApp`. It reports the runs, success rate, and median and p95 latencies. For the first action it also splits the time into capture to model response, model response to input posted, and posted to result back. Add `--clients headless,overlay` to run the same requests with the companion overlay the app shows. Every run, failures included, goes to `results.json`.
+Turn it on with **Live** in the app's popover, or headless with `app/build/erick-client connect --target-app FixtureApp --mode background --live`. `erick bench live` compares Live mode with the planner loop on `FixtureApp`. It reports the runs, success rate, and median and p95 latencies. For the first action it also splits the time into capture to model response, model response to input posted, and posted to result back. Add `--clients headless,overlay` to run the same requests with the companion overlay the app shows. Every run, failures included, goes to `results.json`.
 
 Live mode is a preview. Results with real models are still being measured, and the OpenAI Realtime backend has not been run against the live API yet.
 
 ## The macOS app
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/raghava-app-popover-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/raghava-app-popover-light.png">
-    <img src="assets/raghava-app-popover-light.png" alt="The Raghava menu-bar popover: a field to ask Raghava to do something with a Control-Space hint, the Dry-run, Background and Drive mode switch, and a running task, Search for Jev, with its finished steps, a Press Search step waiting 3 seconds, and a Stop button." width="360">
-  </picture>
-  <img src="assets/raghava-app-onboarding-light.png" alt="Raghava onboarding, step 4 of 6: Pick a model, with a provider menu, the model name, a field to paste the key into the Keychain, and a link to use the Demo model instead." width="440">
-</p>
-
-Raghava for Mac is a menu-bar app in `app/` (Swift, macOS 14 or later). It captures the screen, streams it with your voice to the Raghava brain, and runs the brain's commands. Build it with the Command Line Tools; Xcode is not needed.
+Erick for Mac is a menu-bar app in `app/` (Swift, macOS 14 or later). It captures the screen, streams it with your voice to the Erick brain, and runs the brain's commands. Build it with the Command Line Tools; Xcode is not needed.
 
 ```bash
-make app                             # .venv brain + app/build/Raghava.app, ad-hoc signed
+make app                             # .venv brain + app/build/Erick.app, ad-hoc signed
 make app-debug                       # same with a faster debug build
 ```
 
 Every ad-hoc build has a new signature, and macOS ties Screen Recording, Accessibility, Input Monitoring and Microphone to it, so after a rebuild those permissions quietly stop working (System Settings still shows them on, for the old build). If you rebuild often, use `make app-stable`: it creates a self-signed signing identity in its own keychain on the first run (`app/scripts/local-identity.sh`) and signs every later build with it, so the permissions you grant once are kept. The identity stays on your Mac and is not a Developer ID. Switching an existing install from ad-hoc to `make app-stable` needs one last round of granting.
 
-When nothing answers at the brain URL (`ws://127.0.0.1:8765/v1/session` by default), the app starts the brain from this folder's `.venv` (or with `uv run`) using the model you picked, and stops it when you quit. The key you paste in onboarding or Settings is stored in your login Keychain and handed only to that brain process, as its environment: never over the network, never to files or logs. Saving a key or picking another model restarts that brain, so a pasted key works right away. If something is missing, the popover says what to run. The brain's log is `~/Library/Logs/Raghava/brain.log`.
+When nothing answers at the brain URL (`ws://127.0.0.1:8765/v1/session` by default), the app starts the brain from this folder's `.venv` (or with `uv run`) using the model you picked, and stops it when you quit. The key you paste in onboarding or Settings is stored in your login Keychain and handed only to that brain process, as its environment: never over the network, never to files or logs. Saving a key or picking another model restarts that brain, so a pasted key works right away. If something is missing, the popover says what to run. The brain's log is `~/Library/Logs/Erick/brain.log`.
 
-To run the brain yourself (another port, a remote machine, your own keys from the environment), start it first and the app uses it as is, or turn off "Start the brain automatically" in Settings. Keys saved in the app are not sent to a brain you started; export them before `raghava serve`:
+To run the brain yourself (another port, a remote machine, your own keys from the environment), start it first and the app uses it as is, or turn off "Start the brain automatically" in Settings. Keys saved in the app are not sent to a brain you started; export them before `erick serve`:
 
 ```bash
-raghava serve --provider openrouter:anthropic/claude-haiku-5.5 --decider openai:gpt-6-luna
+erick serve --provider openrouter:anthropic/claude-haiku-5.5 --decider openai:gpt-6-luna
 ```
 
 **Talk: hold ⌃Space** (Control and Space) from any app, and let go when you are done. The default is ⌃⇧Space (Control+Shift+Space) on a Mac with more than one keyboard layout, because macOS switches the input source on ⌃Space there. Or type in the popover. The shortcut is shown on the last onboarding screen, under the popover's ask field and in Settings > Shortcuts. Before you have a model key, try an instant command such as "scroll down" from the onboarding dry run.
 
-If short push-to-talk clips are transcribed in the wrong language, add an ISO 639-1 language code (such as `fr` for French or `zh` for Chinese) at the top level of the brain's `~/.config/raghava/config.toml`:
+If short push-to-talk clips are transcribed in the wrong language, add an ISO 639-1 language code (such as `fr` for French or `zh` for Chinese) at the top level of the brain's `~/.config/erick/config.toml`:
 
 ```toml
 stt_language = "fr"
 ```
 
-Restart the brain for the change to take effect (quit and reopen the app if it starts the brain for you). For a brain you start yourself, you can also set `RAGHAVA_STT_LANGUAGE=fr`. The code goes to speech-to-text (OpenAI, Groq, a compatible server, whisper-local or Gemini) and tells the planner how to read you; Live mode detects the language itself. Leave it unset or empty to keep automatic language detection.
+Restart the brain for the change to take effect (quit and reopen the app if it starts the brain for you). For a brain you start yourself, you can also set `ERICK_STT_LANGUAGE=fr`. The code goes to speech-to-text (OpenAI, Groq, a compatible server, whisper-local or Gemini) and tells the planner how to read you; Live mode detects the language itself. Leave it unset or empty to keep automatic language detection.
 
 **Permissions.** Onboarding walks you through each one and opens the right System Settings page.
 
@@ -204,7 +194,7 @@ Restart the brain for the change to take effect (quit and reopen the app if it s
 **Four modes.** Pick one in the popover.
 
 <p align="center">
-  <img src="assets/raghava-feature-modes.png" alt="Three modes. Dry-run shows what it would do and clicks nothing. Background works inside the target app and your pointer never moves. Drive uses your real mouse and keyboard, and you move to take over. Esc twice stops everything.">
+  <img src="assets/erick-feature-modes.png" alt="Three modes. Dry-run shows what it would do and clicks nothing. Background works inside the target app and your pointer never moves. Drive uses your real mouse and keyboard, and you move to take over. Esc twice stops everything.">
 </p>
 
 | Mode | What it does | Your pointer | When you touch the mouse or keyboard |
@@ -217,22 +207,22 @@ Restart the brain for the change to take effect (quit and reopen the app if it s
 In every mode, **Esc twice** within one second stops everything. Actions that need your confirmation show a countdown pill with Cancel and Now:
 
 <p align="center">
-  <img src="assets/raghava-app-confirm-light.png" alt="A confirmation pill over a Directory window: Press Search in 30 seconds, with Cancel and Now buttons, while the paused Raghava companion waits on the Search button." width="600">
+  <img src="assets/erick-app-confirm-light.png" alt="A confirmation pill over a Directory window: Press Search in 30 seconds, with Cancel and Now buttons, while the paused Erick companion waits on the Search button." width="600">
 </p>
 
-The companion shows what Raghava is doing at a glance:
+The companion shows what Erick is doing at a glance:
 
 <p align="center">
-  <img src="assets/raghava-app-states-dark.png" alt="The Raghava companion in seven states: Idle follows your cursor, Listening shows rings that follow your voice, Thinking shimmers, Working flies and leaves a trail, Paused is amber and still, Error shakes once with a plain message, Done has landed and verified.">
+  <img src="assets/erick-app-states-dark.png" alt="The Erick companion in seven states: Idle follows your cursor, Listening shows rings that follow your voice, Thinking shimmers, Working flies and leaves a trail, Paused is amber and still, Error shakes once with a plain message, Done has landed and verified.">
 </p>
 
-Background mode is tested end to end against `FixtureApp`, a small test app in the package: Raghava typed into its search field and pressed Search, the result label read back "Results for Jev" through Accessibility, and the frontmost app stayed the same.
+Background mode is tested end to end against `FixtureApp`, a small test app in the package: Erick typed into its search field and pressed Search, the result label read back "Results for Jev" through Accessibility, and the frontmost app stayed the same.
 
 For scripts and CI there is a headless client with the same stack and no UI:
 
 ```bash
-app/build/raghava-client doctor           # permissions, displays, keyboard layout
-app/build/raghava-client connect --brain ws://127.0.0.1:8765 --mode background --target-app FixtureApp
+app/build/erick-client doctor           # permissions, displays, keyboard layout
+app/build/erick-client connect --brain ws://127.0.0.1:8765 --mode background --target-app FixtureApp
 ```
 
 Swift tests run offline (no capture, no microphone, no posted input; one test starts the brain from `.venv` on a free local port when it exists):
@@ -243,42 +233,42 @@ cd app && ./scripts/test.sh                # use this rather than plain `swift t
 
 ## Use it from other agents (MCP)
 
-`raghava mcp` serves MCP over stdio. For HTTP, set `RAGHAVA_MCP_TOKEN` to a random secret generated with `openssl rand -hex 32`, start `raghava mcp --http 127.0.0.1:8766`, and send `Authorization: Bearer <token>` on every request to `http://127.0.0.1:8766/mcp`. Put your provider keys in the environment the server starts in. If a client cannot find `raghava`, use the full path from `command -v raghava`.
+`erick mcp` serves MCP over stdio. For HTTP, set `ERICK_MCP_TOKEN` to a random secret generated with `openssl rand -hex 32`, start `erick mcp --http 127.0.0.1:8766`, and send `Authorization: Bearer <token>` on every request to `http://127.0.0.1:8766/mcp`. Put your provider keys in the environment the server starts in. If a client cannot find `erick`, use the full path from `command -v erick`.
 
 Claude Code:
 
 ```bash
-claude mcp add raghava -- raghava mcp
+claude mcp add erick -- erick mcp
 ```
 
 Codex (`~/.codex/config.toml`):
 
 ```toml
-[mcp_servers.raghava]
-command = "raghava"
+[mcp_servers.erick]
+command = "erick"
 args = ["mcp"]
 ```
 
 Cursor (`.cursor/mcp.json`):
 
 ```json
-{ "mcpServers": { "raghava": { "command": "raghava", "args": ["mcp"] } } }
+{ "mcpServers": { "erick": { "command": "erick", "args": ["mcp"] } } }
 ```
 
 Tools:
 
 | Tool | What it does |
 |---|---|
-| `raghava_observe` | Latest screen frame plus label, mode and tasks |
-| `raghava_run_task` | Start a task (`text`, `mode`, optional `provider` and `decider`); returns a task id |
-| `raghava_task_status`, `raghava_tasks` | Follow one task or list them |
-| `raghava_act` | Send command lines, validated and passed through the safety gate |
-| `raghava_decide` | Ask the decision model typed questions about the current frame |
-| `raghava_point` | Hand one mouse step (`Click the "Apply" button`) to the optional pointer lane |
-| `raghava_stop` | Stop the planner and cancel pending commands |
-| `raghava_set_mode` | Switch between `dry-run`, `background`, `drive` and `guide` while idle |
+| `erick_observe` | Latest screen frame plus label, mode and tasks |
+| `erick_run_task` | Start a task (`text`, `mode`, optional `provider` and `decider`); returns a task id |
+| `erick_task_status`, `erick_tasks` | Follow one task or list them |
+| `erick_act` | Send command lines, validated and passed through the safety gate |
+| `erick_decide` | Ask the decision model typed questions about the current frame |
+| `erick_point` | Hand one mouse step (`Click the "Apply" button`) to the optional pointer lane |
+| `erick_stop` | Stop the planner and cancel pending commands |
+| `erick_set_mode` | Switch between `dry-run`, `background`, `drive` and `guide` while idle |
 
-Run `raghava serve` with the app connected and the MCP server drives the app through the same brain. With no app connected, it captures the screen itself and runs in dry-run only.
+Run `erick serve` with the app connected and the MCP server drives the app through the same brain. With no app connected, it captures the screen itself and runs in dry-run only.
 
 ## Use any model
 
@@ -297,7 +287,7 @@ Run `raghava serve` with the app connected and the MCP server drives the app thr
 
 Decision models (`--decider`): `openai:gpt-6-luna` (OpenAI Decisions API), `structured:<provider string>` (JSON answers from any provider above), `jev` (TypeSafe), `jev:openrouter:typesafe/jev-1.14` (Jev through OpenRouter's Decisions API, same OpenRouter key as the planner), `local` (offline heuristics, used when no key is set).
 
-Speech-to-text (`--stt`) for push to talk: `openai:gpt-4o-mini-transcribe` by default, `deepseek:asr`, `gemini:<model>`, or on this computer, with no key (table below). `raghava serve` and the app use `deepseek:asr` by themselves when DeepSeek is the model and no OpenAI key is set.
+Speech-to-text (`--stt`) for push to talk: `openai:gpt-4o-mini-transcribe` by default, `deepseek:asr`, `gemini:<model>`, or on this computer, with no key (table below). `erick serve` and the app use `deepseek:asr` by themselves when DeepSeek is the model and no OpenAI key is set.
 
 | Model | Download | Notes |
 |---|---|---|
@@ -306,11 +296,11 @@ Speech-to-text (`--stt`) for push to talk: `openai:gpt-4o-mini-transcribe` by de
 | `whisper:small` | 250 MB | 99 languages, weaker on single words |
 | `whisper:turbo` | 1.1 GB | 99 languages, slow on Intel Macs |
 
-In the app, download and pick one in Settings > Voice. From the command line: `raghava speech-model install parakeet:v3`, then `raghava serve --stt parakeet:v3`. The speech engine (ONNX Runtime, about 121 MB) comes with Raghava.dmg; a source install adds it when its Python is 3.12 or 3.13 (`make app`, or `pip install -e '.[local-stt]'`). Nothing installs Python packages later: Settings > Voice only downloads the model. While a model here is in use, your voice stays on this Mac and Live mode stays off. Files come from Hugging Face, pinned to a revision and checked by SHA-256; a copy already downloaded by Handy is reused. After that, transcription is offline. Parakeet and Canary are by NVIDIA (CC BY 4.0), Whisper by OpenAI; the ONNX files are by istupakov and onnx-community.
+In the app, download and pick one in Settings > Voice. From the command line: `erick speech-model install parakeet:v3`, then `erick serve --stt parakeet:v3`. The speech engine (ONNX Runtime, about 121 MB) comes with Erick.dmg; a source install adds it when its Python is 3.12 or 3.13 (`make app`, or `pip install -e '.[local-stt]'`). Nothing installs Python packages later: Settings > Voice only downloads the model. While a model here is in use, your voice stays on this Mac and Live mode stays off. Files come from Hugging Face, pinned to a revision and checked by SHA-256; a copy already downloaded by Handy is reused. After that, transcription is offline. Parakeet and Canary are by NVIDIA (CC BY 4.0), Whisper by OpenAI; the ONNX files are by istupakov and onnx-community.
 
 Keys are read from environment variables (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`, `DEEPSEEK_API_KEY`, ...) at call time and never written to disk. Use another variable name with `--key-env anthropic=MY_CLAUDE_KEY`. See `.env.example`.
 
-Pointer lane (optional): with `RAGHAVA_POINTER=dexter` and `RAGHAVA_DEXTER_URL=ws://host:port/ws` pointing at a running Dexter-1 server, the planner can write `point "Click the \"Apply\" button"` and a small pointer model finds the target. The clicks, scrolls and drags it returns go through the same safety gate and modes. It only sees frames of the one app the client targets. On an M1 Pro (MLX) a step takes about 0.95 s; a 4090-class GPU is built for about 0.13 s. `raghava doctor` checks the connection. The instruction text and the app's frames go to that server: for a remote one use `wss://` or an SSH tunnel and set `DEXTER_SERVER_KEY` (server) and `RAGHAVA_DEXTER_KEY` (Raghava); `ws://` to another host is refused unless `RAGHAVA_DEXTER_ALLOW_CLEARTEXT=1`.
+Pointer lane (optional): with `ERICK_POINTER=dexter` and `ERICK_DEXTER_URL=ws://host:port/ws` pointing at a running Dexter-1 server, the planner can write `point "Click the \"Apply\" button"` and a small pointer model finds the target. The clicks, scrolls and drags it returns go through the same safety gate and modes. It only sees frames of the one app the client targets. On an M1 Pro (MLX) a step takes about 0.95 s; a 4090-class GPU is built for about 0.13 s. `erick doctor` checks the connection. The instruction text and the app's frames go to that server: for a remote one use `wss://` or an SSH tunnel and set `DEXTER_SERVER_KEY` (server) and `ERICK_DEXTER_KEY` (Erick); `ws://` to another host is refused unless `ERICK_DEXTER_ALLOW_CLEARTEXT=1`.
 
 ## Why it feels fast
 
@@ -319,13 +309,9 @@ Pointer lane (optional): with `RAGHAVA_POINTER=dexter` and `RAGHAVA_DEXTER_URL=w
 - **Quick judgments on a decision model.** Yes/no and pick-one questions go to a model built for them instead of the planner. On one screenshot, five typed judgments took 736 ms on the OpenAI Decisions API versus 2,619 ms to first text on the Responses API (single run, not a benchmark).
 - **Risk checks overlap with streaming.** Each command is assessed as soon as its line arrives, so safety does not wait for the whole reply.
 
-## Raghava compared
+## Erick compared
 
-<p align="center">
-  <img src="assets/raghava-feature-compare.png" alt="Raghava compared with the two products in the table below on open source, models, platforms and price. Raghava: MIT, any model, macOS, free apart from your model usage.">
-</p>
-
-| | Raghava | OpenAI Skydive | HeyClicky |
+| | Erick | OpenAI Skydive | HeyClicky |
 |---|---|---|---|
 | Open source | Yes, MIT | No | No (an old MIT snapshot exists) |
 | Models | Any: OpenAI, Anthropic, Gemini, OpenRouter, local | OpenAI only | Chosen by the vendor |
@@ -369,7 +355,7 @@ For models that use a 0–1000 grid, Guide scales each point of a pen or marker 
 
 ## What leaves your computer
 
-While Raghava runs, it streams your screen to the model you pick, like other screen agents. The first time, one screen says so before any frame is sent: "Raghava sends your screen, your voice and the text of the app you are using to <provider>, while it is running." You accept it once. While it is connected, the menu bar shows what goes where: "Screen → OpenAI" while it works for you, "Shared with OpenAI when you ask" while idle, and "OpenRouter (Google model)" when a router passes your request on.
+While Erick runs, it streams your screen to the model you pick, like other screen agents. The first time, one screen says so before any frame is sent: "Erick sends your screen, your voice and the text of the app you are using to <provider>, while it is running." You accept it once. While it is connected, the menu bar shows what goes where: "Screen → OpenAI" while it works for you, "Shared with OpenAI when you ask" while idle, and "OpenRouter (Google model)" when a router passes your request on.
 
 | What | Whole screen (default) | Private mode (one app) |
 |---|---|---|
@@ -388,7 +374,7 @@ A local model keeps it all on your Mac. Settings > Privacy switches between the 
 
 ## Safety
 
-Raghava acts for you and stays out of your way, and you can always stop it:
+Erick acts for you and stays out of your way, and you can always stop it:
 
 - **Background by default in the app.** It acts in your apps while your pointer stays put. Dry-run (plans, posts nothing) and Drive (real mouse and keyboard, its own opt-in in Settings) are one click away. The command line stays dry-run unless you pass `--live` and confirm.
 - **Asks only before what you cannot undo.** Sending a message or email, deleting, purchases and payments, and entering credentials ask first. Everything else runs without a prompt. Settings > Safety turns confirmations off entirely.
@@ -406,15 +392,15 @@ Report vulnerabilities privately; see [SECURITY.md](SECURITY.md).
 
 **Where do my keys go?** The app keeps them in your login Keychain and passes the ones the brain needs (your model's key, the Live model's key, and OpenAI's for voice) to the brain it starts, as environment variables of that one process. A brain you start yourself, and the command line, read your environment instead. Keys are never written to files or logs, and provider errors that echo a key back are scrubbed before they are shown or logged.
 
-**What leaves my Mac?** Your whole screen while Raghava runs (or one app's windows in Private mode), your voice while you hold the talk shortcut (⌃Space by default) or while Live is on, and the text of the app you are using, sent to the providers you picked. See [What leaves your computer](#what-leaves-your-computer). There is no telemetry. Pick a local model if nothing should leave the machine.
+**What leaves my Mac?** Your whole screen while Erick runs (or one app's windows in Private mode), your voice while you hold the talk shortcut (⌃Space by default) or while Live is on, and the text of the app you are using, sent to the providers you picked. See [What leaves your computer](#what-leaves-your-computer). There is no telemetry. Pick a local model if nothing should leave the machine.
 
 **Will it take over my mouse?** Only in Drive mode, which you have to allow in Settings. Dry-run posts nothing, and Background acts in your apps while your pointer stays put. Esc twice stops everything in every mode.
 
 **Do I need Xcode?** No. The Command Line Tools build and test everything.
 
-**The app says it cannot find its brain.** Run `make app` in the Raghava folder (it records where the brain lives), then click Retry. `make doctor` explains anything else that is missing.
+**The app says it cannot find its brain.** Run `make app` in the Erick folder (it records where the brain lives), then click Retry. `make doctor` explains anything else that is missing.
 
-**Windows or Linux?** Not yet. Raghava is macOS 14 or later. Windows is in progress: an experimental, untested Windows CLI exists for contributors, see [issue #63](https://github.com/walidboulanouar/freefall/issues/63).
+**Windows or Linux?** Not yet. Erick is macOS 14 or later. Windows is in progress: an experimental, untested Windows CLI exists for contributors, see [issue #63](https://github.com/walidboulanouar/freefall/issues/63).
 
 ## Roadmap
 

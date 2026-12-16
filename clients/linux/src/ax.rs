@@ -2,9 +2,9 @@
 //! act on its elements without the pointer (Action, Component.GrabFocus,
 //! EditableText). Generic over the D-Bus seam so it is tested on any OS.
 
-use raghava_client_core::backend::{Accessibility, AxAction};
-use raghava_client_core::privacy::{AxNode, ProcessProbe, TargetBinding};
-use raghava_client_core::protocol::AxElement;
+use erick_client_core::backend::{Accessibility, AxAction};
+use erick_client_core::privacy::{AxNode, ProcessProbe, TargetBinding};
+use erick_client_core::protocol::AxElement;
 
 use crate::atspi::{self, Listed, PRESS_ACTIONS, Source};
 
@@ -62,7 +62,7 @@ impl<S: Source> Accessibility for AtspiAx<S> {
 mod tests {
     use super::*;
     use crate::atspi::tests::{Alive, FakeBus, obj};
-    use raghava_client_core::privacy::element_table;
+    use erick_client_core::privacy::element_table;
     use std::collections::HashMap;
 
     #[test]

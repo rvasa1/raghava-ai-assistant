@@ -1,5 +1,5 @@
 //! Client <-> brain wire contract, v1. The source of truth is
-//! `protocol/raghava-protocol.v1.json`; `clients/core/tests/spec.rs` checks this file
+//! `protocol/erick-protocol.v1.json`; `clients/core/tests/spec.rs` checks this file
 //! against it.
 
 use serde::{Deserialize, Serialize};
@@ -133,14 +133,14 @@ impl Mode {
 /// (ctrl shortcuts on Windows and Linux, cmd on macOS).
 pub const PLATFORMS: [&str; 3] = ["macos", "windows", "linux"];
 
-/// The platform a client binary declares, from its name: "raghava-windows/…"
-/// is windows, "raghava-linux/…" linux. Other names (tests) declare none and
+/// The platform a client binary declares, from its name: "erick-windows/…"
+/// is windows, "erick-linux/…" linux. Other names (tests) declare none and
 /// the brain assumes macOS.
 pub fn platform_of(client_name: &str) -> Option<&'static str> {
     let base = client_name.split('/').next().unwrap_or_default();
     match base {
-        "raghava-windows" => Some("windows"),
-        "raghava-linux" => Some("linux"),
+        "erick-windows" => Some("windows"),
+        "erick-linux" => Some("linux"),
         _ => None,
     }
 }
@@ -451,10 +451,10 @@ mod tests {
 
     #[test]
     fn platform_comes_from_the_client_binary() {
-        assert_eq!(platform_of("raghava-windows/0.1"), Some("windows"));
-        assert_eq!(platform_of("raghava-linux/0.1"), Some("linux"));
-        assert_eq!(platform_of("raghava-test/0.1"), None);
-        assert_eq!(platform_of("raghava-windows-evil/0.1"), None);
+        assert_eq!(platform_of("erick-windows/0.1"), Some("windows"));
+        assert_eq!(platform_of("erick-linux/0.1"), Some("linux"));
+        assert_eq!(platform_of("erick-test/0.1"), None);
+        assert_eq!(platform_of("erick-windows-evil/0.1"), None);
         assert!(PLATFORMS.contains(&"windows"));
     }
 

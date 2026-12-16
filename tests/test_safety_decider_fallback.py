@@ -22,10 +22,10 @@ import asyncio
 
 import pytest
 
-from raghava.commands import parse_line
-from raghava.decide.base import Answer
-from raghava.decide.fake import FakeDecider
-from raghava.safety.gate import SafetyGate, normalized_score
+from erick.commands import parse_line
+from erick.decide.base import Answer
+from erick.decide.fake import FakeDecider
+from erick.safety.gate import SafetyGate, normalized_score
 
 
 class _StubDecider:

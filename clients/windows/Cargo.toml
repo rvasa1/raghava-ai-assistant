@@ -1,6 +1,6 @@
 [package]
-name = "raghava-windows"
-description = "Raghava client for Windows"
+name = "erick-windows"
+description = "Erick client for Windows"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
@@ -8,17 +8,17 @@ license.workspace = true
 publish.workspace = true
 
 [[bin]]
-name = "raghava-windows"
+name = "erick-windows"
 path = "src/main.rs"
 
 # Win32 test target for the end-to-end test on windows-latest: a window with
 # a text field, a password field and a button. On other OSes it only says so.
 [[bin]]
-name = "raghava-fixture"
+name = "erick-fixture"
 path = "src/bin/fixture.rs"
 
 [dependencies]
-raghava-client-core.workspace = true
+erick-client-core.workspace = true
 
 # Microsoft's own projection of the Windows API, pinned exactly (Cargo.lock
 # holds every transitive crate with its checksum). Only the features used.

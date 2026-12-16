@@ -6,9 +6,9 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from raghava import bench_live
-from raghava.commands import Command, parse_all
-from raghava.config import Config
+from erick import bench_live
+from erick.commands import Command, parse_all
+from erick.config import Config
 
 
 class StubProcess:
@@ -24,7 +24,7 @@ class StubProcess:
 
 
 def make_bench(tmp_path):
-    return bench_live.Bench(Config(), raghava=tmp_path / "raghava", fixture=tmp_path / "fixture", out_dir=tmp_path)
+    return bench_live.Bench(Config(), erick=tmp_path / "erick", fixture=tmp_path / "fixture", out_dir=tmp_path)
 
 
 def test_calibration_uses_target_crop_only_for_scripts(monkeypatch, tmp_path):
@@ -116,27 +116,27 @@ def test_calibration_requires_fixture_readback_even_after_zero_exit(monkeypatch,
 
 @pytest.mark.parametrize("override", [False, True])
 def test_bench_picks_bundled_native_client_or_override(monkeypatch, tmp_path, override):
-    from raghava.cli import build_parser
+    from erick.cli import build_parser
 
     root = tmp_path / "repo"
-    monkeypatch.setattr(bench_live, "__file__", str(root / "src/raghava/bench_live.py"))
+    monkeypatch.setattr(bench_live, "__file__", str(root / "src/erick/bench_live.py"))
     build = root / "app/build"
     build.mkdir(parents=True)
     (build / "FixtureApp.app").mkdir()
     # Spelled as one path so the public export renames it with the default.
-    expected = tmp_path / "chosen-client" if override else root / "app/build/raghava-client"
+    expected = tmp_path / "chosen-client" if override else root / "app/build/erick-client"
     expected.touch()
     argv = ["bench", "live", "--wav", "synthetic.wav", "--out-dir", str(tmp_path)]
     if override:
-        argv.extend(["--raghava", str(expected)])
+        argv.extend(["--erick", str(expected)])
     args = build_parser().parse_args(argv)
     monkeypatch.setattr(bench_live, "read_wav", lambda _path: (b"\x00\x00" * 480, 24000))
 
     class NativeClientSelected(Exception):
         pass
 
-    def bench(_cfg, *, raghava: Path, fixture, out_dir):
-        assert raghava == expected
+    def bench(_cfg, *, erick: Path, fixture, out_dir):
+        assert erick == expected
         assert fixture == build / "FixtureApp.app"
         raise NativeClientSelected
 
@@ -202,11 +202,11 @@ def test_summary_and_table_report_runs_success_rate_median_p95_and_failures():
 
 
 def test_overlay_client_runs_the_same_client_with_the_companion():
-    bench = bench_live.Bench(Config(), raghava=Path("/x/raghava"), fixture=Path("/x/F.app"), out_dir=Path("/x"))
+    bench = bench_live.Bench(Config(), erick=Path("/x/erick"), fixture=Path("/x/F.app"), out_dir=Path("/x"))
     bench.port = 9
     headless = bench.client_args()
     assert "--overlay" not in headless
-    assert headless[:4] == [str(Path("/x/raghava")), "connect", "--brain", "ws://127.0.0.1:9"]
+    assert headless[:4] == [str(Path("/x/erick")), "connect", "--brain", "ws://127.0.0.1:9"]
     assert bench.client_args("overlay") == headless + ["--overlay"]
     with pytest.raises(ValueError, match="unknown client"):
         bench.client_args("app")
@@ -215,11 +215,11 @@ def test_overlay_client_runs_the_same_client_with_the_companion():
 def test_bench_runs_each_client_and_writes_the_summary(monkeypatch, tmp_path):
     import json
 
-    from raghava.cli import build_parser
+    from erick.cli import build_parser
 
-    monkeypatch.setattr(bench_live, "__file__", str(tmp_path / "src/raghava/bench_live.py"))
+    monkeypatch.setattr(bench_live, "__file__", str(tmp_path / "src/erick/bench_live.py"))
     (tmp_path / "app/build/FixtureApp.app").mkdir(parents=True)
-    (tmp_path / "app/build/raghava-client").touch()
+    (tmp_path / "app/build/erick-client").touch()
     monkeypatch.setattr(bench_live, "read_wav", lambda _path: (b"\x00\x00" * 480, 24000))
     monkeypatch.setattr(bench_live.subprocess, "run", lambda *a, **k: None)
     seen = []
@@ -269,11 +269,11 @@ def test_bench_runs_each_client_and_writes_the_summary(monkeypatch, tmp_path):
 
 
 def test_bench_refuses_an_unknown_client_before_any_run(monkeypatch, tmp_path):
-    from raghava.cli import build_parser
+    from erick.cli import build_parser
 
-    monkeypatch.setattr(bench_live, "__file__", str(tmp_path / "src/raghava/bench_live.py"))
+    monkeypatch.setattr(bench_live, "__file__", str(tmp_path / "src/erick/bench_live.py"))
     (tmp_path / "app/build/FixtureApp.app").mkdir(parents=True)
-    (tmp_path / "app/build/raghava-client").touch()
+    (tmp_path / "app/build/erick-client").touch()
     monkeypatch.setattr(bench_live, "read_wav", lambda _path: (b"\x00\x00" * 480, 24000))
 
     class FakeBench(bench_live.Bench):

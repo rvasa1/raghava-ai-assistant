@@ -2,9 +2,9 @@ import asyncio
 
 import httpx
 
-from raghava.providers import _http
-from raghava.providers.base import Message
-from raghava.providers.openai_compatible import OpenAICompatibleProvider
+from erick.providers import _http
+from erick.providers.base import Message
+from erick.providers.openai_compatible import OpenAICompatibleProvider
 
 
 def collect(monkeypatch, body: str) -> list[str]:

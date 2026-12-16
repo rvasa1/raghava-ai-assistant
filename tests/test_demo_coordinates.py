@@ -4,10 +4,10 @@ import asyncio
 
 import pytest
 
-from raghava.capture.gate import fit_size
-from raghava.commands import Command, parse_all
-from raghava.providers.fake import DEMO_SCRIPT, FakeProvider, create
-from raghava.types import Frame
+from erick.capture.gate import fit_size
+from erick.commands import Command, parse_all
+from erick.providers.fake import DEMO_SCRIPT, FakeProvider, create
+from erick.types import Frame
 
 
 def reply(provider, *images):
@@ -30,7 +30,7 @@ def reply(provider, *images):
     ],
 )
 def test_demo_fits_latest_frame(monkeypatch, display, target):
-    monkeypatch.delenv("RAGHAVA_FAKE_SCRIPT_FILE", raising=False)
+    monkeypatch.delenv("ERICK_FAKE_SCRIPT_FILE", raising=False)
     provider = create("demo", None)
     w, h = fit_size(*display, 1280)
     normal = Frame(b"", 1280, 720, 0)

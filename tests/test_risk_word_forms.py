@@ -12,12 +12,12 @@ import asyncio
 
 import pytest
 
-from raghava.commands import parse_line
-from raghava.decide import base as q
-from raghava.decide.fake import FakeDecider
-from raghava.decide.local import LocalDecider, risky
-from raghava.elements import parse_table
-from raghava.safety.gate import SafetyGate
+from erick.commands import parse_line
+from erick.decide import base as q
+from erick.decide.fake import FakeDecider
+from erick.decide.local import LocalDecider, risky
+from erick.elements import parse_table
+from erick.safety.gate import SafetyGate
 
 from test_elements import payload
 
@@ -133,7 +133,7 @@ def test_word_forms_trigger_the_name_floor(name):
 
 
 # Longer words that only start like a risk word, and labels that name a
-# folder or a state rather than an action. A false match here makes Raghava
+# folder or a state rather than an action. A false match here makes Erick
 # ask for ordinary clicks.
 @pytest.mark.parametrize(
     "text",

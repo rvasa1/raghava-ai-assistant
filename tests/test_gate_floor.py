@@ -21,11 +21,11 @@ decider returning the same low scores. No real model is called.
 import asyncio
 import json
 
-from raghava.commands import parse_line
-from raghava.decide.fake import FakeDecider
-from raghava.elements import parse_table
-from raghava.providers.fake import FakeProvider
-from raghava.safety.gate import SafetyGate
+from erick.commands import parse_line
+from erick.decide.fake import FakeDecider
+from erick.elements import parse_table
+from erick.providers.fake import FakeProvider
+from erick.safety.gate import SafetyGate
 
 from test_brain import make
 from test_elements import client, payload
@@ -69,9 +69,9 @@ async def replay(monkeypatch, elements, script, task, risk):
     """Run `task` with the fake planner writing `script`; every risk question
     scores `risk`. Returns (lines the client ran, confirm requests), refusing
     every confirmation."""
-    monkeypatch.setenv("RAGHAVA_FAKE_ANSWERS", f'{{"risk": {score(risk)}, "step_done": 1.0}}')
+    monkeypatch.setenv("ERICK_FAKE_ANSWERS", f'{{"risk": {score(risk)}, "step_done": 1.0}}')
     planner = FakeProvider(script=[script])
-    monkeypatch.setattr("raghava.server.session.get_provider", lambda *_: planner)
+    monkeypatch.setattr("erick.server.session.get_provider", lambda *_: planner)
     ran, asked = [], []
     async with client(decider="fake") as (ws, s):
         await send(ws, "ax.elements", **payload(*elements))

@@ -23,13 +23,13 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import urlsplit
 
-from raghava.update import FEED_REPO as REPO  # the one place the feed repo is named
+from erick.update import FEED_REPO as REPO  # the one place the feed repo is named
 
-MANIFEST = "raghava-update.json"
+MANIFEST = "erick-update.json"
 NAMES = {
-    "macos-arm64": "Raghava-macOS.dmg",
-    "windows-x64": "Raghava-windows-x64.msi",
-    "linux-x86_64": "Raghava-linux-x86_64.AppImage",
+    "macos-arm64": "Erick-macOS.dmg",
+    "windows-x64": "Erick-windows-x64.msi",
+    "linux-x86_64": "Erick-linux-x86_64.AppImage",
 }
 
 

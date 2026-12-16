@@ -17,11 +17,11 @@ from pathlib import Path
 import httpx
 import pytest
 
-from raghava.audio import read_wav
-from raghava.audio.sources import resample
-from raghava.audio.utterance import clean_transcript, heard_speech, is_stop
-from raghava.config import Config
-from raghava.providers.fake import FakeProvider
+from erick.audio import read_wav
+from erick.audio.sources import resample
+from erick.audio.utterance import clean_transcript, heard_speech, is_stop
+from erick.config import Config
+from erick.providers.fake import FakeProvider
 
 from test_voice_local import offline, whisper  # noqa: F401  (fixtures)
 
@@ -80,7 +80,7 @@ def test_noise_tags_are_not_a_request():
         "STOP!",
         "Stop, stop.",
         "please stop",
-        "Raghava, stop.",
+        "Erick, stop.",
         "stop it",
         "Cancel.",
         "never mind",
@@ -159,7 +159,7 @@ class Client:
             pass
 
     async def speak(self, name):
-        from raghava.server.session import HEADER
+        from erick.server.session import HEADER
 
         pcm = pcm24(name)
         step = int(24000 * 0.04) * 2
@@ -199,11 +199,11 @@ def wire(cfg, body, monkeypatch):
     from websockets.asyncio.client import connect
     from websockets.asyncio.server import serve
 
-    from raghava.server import Hub
-    from raghava.server.session import HEADER
+    from erick.server import Hub
+    from erick.server.session import HEADER
 
     planner = FakeProvider("scripted", SCRIPT)
-    monkeypatch.setattr("raghava.server.session.get_provider", lambda *_a, **_k: planner)
+    monkeypatch.setattr("erick.server.session.get_provider", lambda *_a, **_k: planner)
     buf = io.BytesIO()
     Image.new("RGB", (320, 200), "white").save(buf, "JPEG")
 
@@ -325,7 +325,7 @@ def test_noise_starts_nothing_and_the_session_still_answers(name, offline, whisp
 
 def test_a_very_fast_speaker_does_not_crash_the_session(offline, whisper, monkeypatch):  # noqa: F811
     """Check 5: whisper mishears a 480 wpm request; it is planned like any
-    other request (push to talk is addressed to Raghava) and nothing breaks."""
+    other request (push to talk is addressed to Erick) and nothing breaks."""
     whisper.text = RECORDED["en_fast"]
 
     async def body(c, created, planner):
@@ -342,7 +342,7 @@ def test_cloud_speech_names_openai_and_sends_the_audio_once(offline, monkeypatch
     """Check 2 offline: with the default cloud speech-to-text the brain says
     the audio goes to OpenAI (doctor, before anything is sent), reports
     voice_local false, and transcribes each request with one call."""
-    from raghava.cli import voice_check
+    from erick.cli import voice_check
 
     posts = []
 
@@ -351,7 +351,7 @@ def test_cloud_speech_names_openai_and_sends_the_audio_once(offline, monkeypatch
         return httpx.Response(200, json={"text": RECORDED["en_open_type"]})
 
     monkeypatch.setattr(
-        "raghava.audio.stt.client", lambda base_url="": httpx.AsyncClient(transport=httpx.MockTransport(handler))
+        "erick.audio.stt.client", lambda base_url="": httpx.AsyncClient(transport=httpx.MockTransport(handler))
     )
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test-0000000000000000")
     cfg = Config(provider="fake:scripted", decider="local", stt="openai:gpt-4o-mini-transcribe", stt_language="en")

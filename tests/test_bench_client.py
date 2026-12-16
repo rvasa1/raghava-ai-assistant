@@ -5,8 +5,8 @@ from pathlib import Path
 
 import pytest
 
-from raghava.bench_live import Bench
-from raghava.config import Config
+from erick.bench_live import Bench
+from erick.config import Config
 
 
 class _Hub:
@@ -14,10 +14,10 @@ class _Hub:
 
 
 def test_client_up_closes_the_log_and_reaps_the_child_when_it_never_connects(tmp_path, monkeypatch):
-    fake = tmp_path / "raghava"
+    fake = tmp_path / "erick"
     fake.write_text("#!/bin/sh\nexit 3\n", encoding="utf-8")
     fake.chmod(0o755)
-    bench = Bench(Config(), raghava=fake, fixture=tmp_path, out_dir=tmp_path)
+    bench = Bench(Config(), erick=fake, fixture=tmp_path, out_dir=tmp_path)
     bench.hub = _Hub()
 
     opened = []

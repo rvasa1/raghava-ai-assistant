@@ -1,15 +1,15 @@
 import asyncio
 
-from raghava.act.executor import Executor
-from raghava.act.quartz import DryRunBackend
-from raghava.brain import Brain, BrainConfig, timing_table
-from raghava.capture.ring import FrameRing
-from raghava.clock import SessionClock
-from raghava.decide.fake import FakeDecider
-from raghava.providers.fake import FakeProvider
-from raghava.safety.gate import SafetyGate
-from raghava.safety.killswitch import KillSwitch
-from raghava.types import DisplayGeometry, Frame
+from erick.act.executor import Executor
+from erick.act.quartz import DryRunBackend
+from erick.brain import Brain, BrainConfig, timing_table
+from erick.capture.ring import FrameRing
+from erick.clock import SessionClock
+from erick.decide.fake import FakeDecider
+from erick.providers.fake import FakeProvider
+from erick.safety.gate import SafetyGate
+from erick.safety.killswitch import KillSwitch
+from erick.types import DisplayGeometry, Frame
 
 DISPLAY = DisplayGeometry(1, 0, 0, 1512, 982, 2.0)
 
@@ -252,7 +252,7 @@ def test_step_done_timeout_does_not_report_success_or_repeat_an_action():
 
 
 def test_missing_step_done_probability_is_unverified():
-    from raghava.decide.base import Answer
+    from erick.decide.base import Answer
 
     class NoProbability(FakeDecider):
         async def decide(self, questions, **kwargs):

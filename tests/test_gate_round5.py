@@ -17,10 +17,10 @@ import asyncio
 
 import pytest
 
-from raghava.brain.loop import ActionTiming
-from raghava.commands import parse_line
-from raghava.decide.local import risky
-from raghava.elements import parse_table
+from erick.brain.loop import ActionTiming
+from erick.commands import parse_line
+from erick.decide.local import risky
+from erick.elements import parse_table
 
 from test_brain import make
 from test_elements import payload

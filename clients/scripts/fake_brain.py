@@ -13,8 +13,8 @@ import sys
 
 from websockets.asyncio.server import serve
 
-from raghava.config import Config
-from raghava.server import Hub
+from erick.config import Config
+from erick.server import Hub
 
 
 async def main(args) -> None:
