@@ -361,10 +361,17 @@ enum StatusIcon {
                 NSRect(x: 3.5, y: 7.75, width: 7, height: bar),   // middle arm
                 NSRect(x: 3.5, y: 12.5, width: 9, height: bar),   // bottom arm
             ]
-            NSColor.black.setFill()
+            // Idle, the image is a template and the menu bar tints it. Running, it is
+            // not (the amber dot keeps its colour), so the "E" takes the label colour
+            // of the appearance it is drawn in: black would vanish on a dark menu bar.
+            // One fill for all four bars: that colour is translucent, and filling
+            // them one by one would darken the joints where they overlap.
+            (running ? NSColor.labelColor : NSColor.black).setFill()
+            let e = NSBezierPath()
             for r in arms {
-                NSBezierPath(roundedRect: r, xRadius: radius, yRadius: radius).fill()
+                e.append(NSBezierPath(roundedRect: r, xRadius: radius, yRadius: radius))
             }
+            e.fill()
             let dot = NSRect(x: 11.5, y: 7.6, width: 2.8, height: 2.8)
             if running {
                 NSColor(srgbRed: 251 / 255, green: 191 / 255, blue: 36 / 255, alpha: 1).setFill()

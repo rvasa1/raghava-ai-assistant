@@ -8,6 +8,7 @@ real child process speaking the app-server protocol over stdio).
 import asyncio
 import json
 import os
+import shlex
 import stat
 import sys
 from io import BytesIO
@@ -56,10 +57,20 @@ def codex(tmp_path, monkeypatch):
     exe.parent.mkdir()
     settings = tmp_path / "stub-settings.json"
     log = tmp_path / "codex.jsonl"
-    exe.write_text(
-        f"#!{sys.executable}\nimport json, os, runpy\n"
+    wrapper = tmp_path / "codex_wrapper.py"
+    wrapper.write_text(
+        "import json, os, runpy\n"
         f"os.environ.update(json.load(open({str(settings)!r}, encoding='utf-8')))\n"
         f"runpy.run_path({str(STUB)!r}, run_name='__main__')\n",
+        encoding="utf-8",
+    )
+    # A shell launcher, not `#!<python>`: a shebang cannot hold a path with a
+    # space, and the checkout (so the venv's Python) may live in one. `env -u`
+    # drops the variables the shell itself adds, so the stub still logs only
+    # the environment Erick gave the "Codex CLI".
+    exe.write_text(
+        "#!/bin/sh\nexec /usr/bin/env -u PWD -u OLDPWD -u SHLVL -u _ "
+        f'{shlex.quote(sys.executable)} {shlex.quote(str(wrapper))} "$@"\n',
         encoding="utf-8",
     )
     exe.chmod(exe.stat().st_mode | stat.S_IXUSR)
